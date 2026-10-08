@@ -1,6 +1,7 @@
 import React from "react";
 import { Box, Typography, Button, Stack } from "@mui/material";
 import { Message, Download, KeyboardArrowDown } from "@mui/icons-material";
+import { profile, stats } from "../../data/profile";
 
 export function HelloSection() {
   return (
@@ -17,7 +18,6 @@ export function HelloSection() {
       }}
     >
       <Box maxWidth={896}>
-        {" "}
         <Box mb={6}>
           <Typography
             variant="h1"
@@ -31,19 +31,46 @@ export function HelloSection() {
               mb: 2,
             }}
           >
-            Hi, I'm Łukasz
+            Hi, I'm {profile.firstName}
           </Typography>
           <Typography
             variant="h5"
-            maxWidth={800}
-            color="text.secondary" // Using MUI's secondary text color
-            sx={{ mb: 4, lineHeight: 1.5 }}
+            component="p"
+            fontWeight={600}
+            sx={{ mb: 2 }}
           >
-            A Software Engineer with a passion for implementing ideas, creating
-            new things, and solving problems. I specialize in Python, Django,
-            React and QA automation.
+            {profile.title}
+          </Typography>
+          <Typography
+            variant="h6"
+            component="p"
+            maxWidth={800}
+            mx="auto"
+            color="text.secondary"
+            sx={{ mb: 4, lineHeight: 1.6, fontWeight: 400 }}
+          >
+            {profile.summary}
           </Typography>
         </Box>
+
+        <Stack
+          direction={{ xs: "column", sm: "row" }}
+          spacing={{ xs: 2, sm: 6 }}
+          justifyContent="center"
+          mb={6}
+        >
+          {stats.map(({ value, label }) => (
+            <Box key={label}>
+              <Typography variant="h4" component="p" fontWeight="bold" color="primary.light">
+                {value}
+              </Typography>
+              <Typography variant="body2" color="text.secondary">
+                {label}
+              </Typography>
+            </Box>
+          ))}
+        </Stack>
+
         <Stack
           direction={{ xs: "column", sm: "row" }}
           spacing={3}
@@ -62,7 +89,10 @@ export function HelloSection() {
           <Button
             variant="outlined"
             size="large"
-            onClick={() => window.open('/pdfs/Lukasz Piasecki - Python Developer - CV_2025.pdf', "_blank")}
+            component="a"
+            href={profile.cvUrl}
+            target="_blank"
+            rel="noopener noreferrer"
             startIcon={<Download />}
             sx={{ px: 5, py: 2, fontSize: "1.125rem" }}
           >
@@ -70,31 +100,31 @@ export function HelloSection() {
           </Button>
         </Stack>
 
-
         <Box
+          component="button"
+          type="button"
+          aria-label="Scroll to About section"
           sx={{
             animation: "bounce 2s infinite",
             display: "flex",
             justifyContent: "center",
             cursor: "pointer",
+            background: "none",
+            border: "none",
+            mx: "auto",
+            "@keyframes bounce": {
+              "0%, 100%": { transform: "translateY(0)" },
+              "50%": { transform: "translateY(10px)" },
+            },
           }}
           onClick={() => {
-            const el = document.getElementById("about");
-            if (el) {
-              el.scrollIntoView({ behavior: "smooth" });
-            }
+            document
+              .getElementById("about")
+              ?.scrollIntoView({ behavior: "smooth" });
           }}
         >
           <KeyboardArrowDown sx={{ fontSize: 36, color: "text.secondary" }} />
         </Box>
-        <style>
-          {`
-            @keyframes bounce {
-              0%, 100% { transform: translateY(0); }
-              50% { transform: translateY(10px); }
-            }
-          `}
-        </style>
       </Box>
     </Box>
   );

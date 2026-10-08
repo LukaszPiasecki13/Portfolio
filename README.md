@@ -1,12 +1,22 @@
-# React + Vite
+# Łukasz Piasecki – Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Personal portfolio built with React 19, Vite and Material UI, deployed on Vercel:
+https://lukasz-portfolio.vercel.app
 
-Currently, two official plugins are available:
+## Develop
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+```bash
+npm install
+npm run dev      # local dev server
+npm run lint     # ESLint
+npm run build    # production build
+```
 
-## Expanding the ESLint configuration
+## Updating content
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+All text content (profile, experience, projects, skills, certificates, education) lives in
+[src/data/profile.js](src/data/profile.js); components only render it. After changing the CV,
+update that file and replace the PDF in `public/pdfs/` (the path is `profile.cvUrl`).
+
+`vercel.json` rewrites unknown paths to `index.html` so client-side routes such as
+`/projectapaulo` work on refresh.

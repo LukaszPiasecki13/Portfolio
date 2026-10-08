@@ -1,103 +1,37 @@
-import React from "react";
-import { useState } from "react";
-import Link from "@mui/material/Link";
+import React, { useState } from "react";
 import {
   Card,
   CardContent,
   CardHeader,
-  CardMedia,
   Typography,
   Grid,
   Chip,
   Button,
   Box,
   Stack,
+  Link,
 } from "@mui/material";
-import { ExternalLink, Github } from "lucide-react";
-import { ProjectExtendedPopUp } from "../ProjectExtendedPopUp/ProjectExtendedPopUp";
+import { Link as RouterLink } from "react-router-dom";
+import {
+  Droplets,
+  ExternalLink,
+  Github,
+  HeartHandshake,
+  Terminal,
+  TrendingUp,
+} from "lucide-react";
+import { projects } from "../../data/profile";
+import { DebugReportingApp } from "../ProjectExtendedPopUp/DebugReportingApp";
+
+const projectIcons = {
+  droplets: Droplets,
+  "trending-up": TrendingUp,
+  "heart-handshake": HeartHandshake,
+  terminal: Terminal,
+};
 
 export function ProjectsSection() {
-  const [open, setOpen] = useState(false);
-
-  const handleOpen = () => setOpen(true);
-  const handleClose = () => setOpen(false);
-  const projects = [
-    {
-      title: "Fund Tracker",
-      description: (
-        <>
-          {" "}
-          Financial investment tracking app using <strong>
-            Django REST
-          </strong>{" "}
-          backend with <strong>JWT</strong> authentication and{" "}
-          <strong>React</strong> frontend built <strong>Material-UI</strong>.
-          Features include real-time portfolio analytics powered by{" "}
-          <strong>Recharts, Yahoo Finance API</strong> integration, and secure
-          state management with <strong>Axios</strong>.
-        </>
-      ),
-      extendedDescription: true,
-
-      image: "images/FundTracker.png",
-      technologies: [
-        "Django REST",
-        "React.js",
-        "Yahoo API",
-        "Pandas",
-        "JWT",
-        "PostgreSQL",
-      ],
-      liveUrl: "#",
-      githubUrl:
-        "https://github.com/LukaszPiasecki13/Django_React_FoundTracker",
-    },
-    {
-      title: "Debug Reporting App - internal",
-      description: (
-        <>
-          I'm responsible for developing back-end modules based on{" "}
-          <strong>Django REST</strong>. It offers <strong>JWT-based</strong>{" "}
-          authentication, versioned API endpoints, <strong>Swagger</strong>{" "}
-          documentation (drf-yasg), and integration with external{" "}
-          <strong>REST APIs</strong>. It includes advanced data analysis using
-          phenomenon modeling, precise error handling, and asynchronous data
-          retrieval.
-        </>
-      ),
-
-      image: "images/abb.png",
-      technologies: [
-        "Django REST",
-        "Pandas",
-        "Numpy",
-        "Celery",
-        "Angular",
-        "PostgreSQL",
-      ],
-      liveUrl: "#",
-      githubUrl: "#",
-      extendedDescription: true,
-    },
-
-    {
-      title: "URL Shortener",
-      description: (
-        <>
-          A full-stack URL shortening applicaton featuring a{" "}
-          <strong>Django REST API</strong> backend and a <strong>React</strong>{" "}
-          frontend. The backend includes rate limiting per IP address using{" "}
-          <strong>Redis</strong> to prevent abuse.
-        </>
-      ),
-
-      image: "images/shortener.png",
-      technologies: ["Django REST", "React.js", "PostgreSQL", "Redis"],
-      liveUrl:
-        "https://shortener-mgn9weh6z-lukaszpiasecki99-gmailcoms-projects.vercel.app/",
-      githubUrl: "https://github.com/LukaszPiasecki13/Shortener",
-    },
-  ];
+  const [debugOpen, setDebugOpen] = useState(false);
 
   return (
     <Box
@@ -106,31 +40,25 @@ export function ProjectsSection() {
       sx={{ px: 3, py: 8, maxWidth: 1200, mx: "auto" }}
     >
       <Box textAlign="center" mb={6}>
-        <Typography variant="h3" fontWeight="bold" gutterBottom>
-          My Portfolio
+        <Typography variant="h3" component="h2" fontWeight="bold" gutterBottom>
+          Projects
         </Typography>
-        <Typography
-          variant="h6"
-          color="text.secondary"
-          maxWidth={700}
-          mx="auto"
-          mb={6}
-        >
-          Here you can find some of my recent projects and startup ideas I'm
-          currently exploring and developing.
+        <Typography variant="h6" component="p" color="text.secondary" maxWidth={700} mx="auto">
+          Systems I architected and delivered, with the decisions behind them.
         </Typography>
       </Box>
 
       <Grid container spacing={4}>
-        {projects.map((project, index) => (
-          <Grid item xs={12} sm={6} md={4} key={index}>
+        {projects.map((project) => {
+          const Icon = projectIcons[project.icon];
+          return (
+          <Grid size={{ xs: 12, md: 6 }} key={project.id}>
             <Card
               variant="outlined"
               sx={{
                 overflow: "hidden",
                 transition: "box-shadow 0.3s",
                 "&:hover": { boxShadow: 6 },
-                maxWidth: 360,
                 height: "100%",
                 display: "flex",
                 flexDirection: "column",
@@ -138,100 +66,110 @@ export function ProjectsSection() {
             >
               <Box
                 sx={{
-                  position: "relative",
-                  overflow: "hidden",
-                  pt: "56.25%",
+                  height: 140,
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  color: "#93c5fd",
+                  background:
+                    project.imageBg ??
+                    "linear-gradient(135deg, rgba(37,99,235,0.35), rgba(13,148,136,0.25))",
+                  borderBottom: "1px solid rgba(100,116,139,0.25)",
                 }}
               >
-                <CardMedia
-                  component="img"
-                  image={project.image}
-                  alt={project.title}
-                  sx={{
-                    position: "absolute",
-                    top: 0,
-                    left: 0,
-                    width: "100%",
-                    height: "100%",
-                    objectFit: "fill",
-                    transition: "transform 0.3s",
-                    "&:hover": {
-                      transform: "scale(1.05)",
-                    },
-                  }}
-                />
+                {project.image ? (
+                  <Box
+                    component="img"
+                    src={project.image}
+                    alt={project.title}
+                    sx={{ height: "100%", width: "100%", objectFit: "contain", p: 2 }}
+                  />
+                ) : (
+                  <Icon size={44} aria-hidden="true" />
+                )}
               </Box>
 
               <CardHeader
                 title={
-                  <Typography variant="h6" fontWeight="bold">
+                  <Typography variant="h6" component="h3" fontWeight="bold">
                     {project.title}
                   </Typography>
                 }
+                subheader={project.role}
               />
 
-              <CardContent
-                sx={{
-                  display: "flex",
-                  flexDirection: "column",
-                  flexGrow: 1,
-                }}
-              >
-                <Box sx={{ flexGrow: 1, mb: 2 }}>
-                  <Typography variant="body2" color="text.secondary">
-                    {project.description}
-                  </Typography>
+              <CardContent sx={{ display: "flex", flexDirection: "column", flexGrow: 1 }}>
+                <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
+                  {project.description}
+                </Typography>
 
-                  {project.extendedDescription && (
-                    <ProjectExtendedPopUp project={project} />
-                  )}
+                <Box component="ul" sx={{ pl: 2.5, m: 0, mb: 2, color: "text.secondary" }}>
+                  {project.highlights.map((highlight) => (
+                    <Typography component="li" variant="body2" key={highlight} sx={{ mb: 1 }}>
+                      {highlight}
+                    </Typography>
+                  ))}
                 </Box>
+
+                {project.popup === "debug-reporting" && (
+                  <Box mb={2}>
+                    <Link component="button" variant="body2" onClick={() => setDebugOpen(true)}>
+                      Read more...
+                    </Link>
+                  </Box>
+                )}
+
+                {project.note && (
+                  <Typography variant="caption" color="text.secondary" sx={{ mb: 2 }}>
+                    {project.note}
+                  </Typography>
+                )}
 
                 <Stack
                   direction="row"
-                  spacing={1}
                   flexWrap="wrap"
+                  gap={1}
                   mb={2}
                   mt="auto"
-                  sx={{ rowGap: 1 }}
                 >
-                  {project.technologies.map((tech, i) => (
-                    <Chip key={i} label={tech} size="small" color="primary" />
+                  {project.technologies.map((tech) => (
+                    <Chip key={tech} label={tech} size="small" color="primary" />
                   ))}
                 </Stack>
 
-                <Stack direction="row" spacing={2} mt="auto">
-                  <Button
-                    variant="contained"
-                    size="small"
-                    href={project.liveUrl !== "#" ? project.liveUrl : undefined}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    disabled={project.liveUrl === "#"}
-                    startIcon={<ExternalLink size={16} />}
-                  >
-                    Demo
-                  </Button>
-
-                  <Button
-                    variant="outlined"
-                    size="small"
-                    href={
-                      project.githubUrl !== "#" ? project.githubUrl : undefined
-                    }
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    disabled={project.githubUrl === "#"}
-                    startIcon={<Github size={16} />}
-                  >
-                    Code
-                  </Button>
+                <Stack direction="row" spacing={2} flexWrap="wrap" rowGap={1}>
+                  {project.internalUrl && (
+                    <Button
+                      variant="contained"
+                      size="small"
+                      component={RouterLink}
+                      to={project.internalUrl}
+                      startIcon={<ExternalLink size={16} />}
+                    >
+                      {project.internalLabel}
+                    </Button>
+                  )}
+                  {project.githubUrl && (
+                    <Button
+                      variant="outlined"
+                      size="small"
+                      href={project.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      startIcon={<Github size={16} />}
+                    >
+                      Code
+                    </Button>
+                  )}
                 </Stack>
               </CardContent>
             </Card>
           </Grid>
-        ))}
+          );
+        })}
       </Grid>
+
+      <DebugReportingApp open={debugOpen} onClose={() => setDebugOpen(false)} />
     </Box>
   );
 }

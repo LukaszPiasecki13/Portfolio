@@ -53,7 +53,7 @@ export default function ProjectAPaulo() {
 
         {/* Who We Are and What We Do */}
         <Grid container spacing={6} alignItems="center" mb={10}>
-          <Grid item xs={12} md={6}>
+          <Grid size={{ xs: 12, md: 6 }}>
             <Typography
               variant="h4"
               fontWeight="bold"
@@ -81,12 +81,13 @@ export default function ProjectAPaulo() {
               them to the fullest, filled with joy and a sense of purpose.
             </Typography>
           </Grid>
-          <Grid item xs={12} md={6}>
+          <Grid size={{ xs: 12, md: 6 }}>
             <Card
               sx={{ borderRadius: "1rem", overflow: "hidden", boxShadow: 3 }}
             >
               <img
-                src="photos/435498756_308563108723295_2036732584030555661_n.jpg"
+                src="/photos/435498756_308563108723295_2036732584030555661_n.jpg"
+                alt="Projekt a Paulo volunteers"
                 style={{ width: "100%", height: "auto", display: "block" }}
               />
             </Card>
@@ -101,17 +102,18 @@ export default function ProjectAPaulo() {
           mb={10}
           direction={{ xs: "column-reverse", md: "row" }}
         >
-          <Grid item xs={12} md={6}>
+          <Grid size={{ xs: 12, md: 6 }}>
             <Card
               sx={{ borderRadius: "1rem", overflow: "hidden", boxShadow: 3 }}
             >
               <img
-                src="photos/481660407_3974711766095040_3240459738781734265_n.jpg"
+                src="/photos/481660407_3974711766095040_3240459738781734265_n.jpg"
+                alt="Projekt a Paulo volunteers"
                 style={{ width: "100%", height: "auto", display: "block" }}
               />
             </Card>
           </Grid>
-          <Grid item xs={12} md={6}>
+          <Grid size={{ xs: 12, md: 6 }}>
             <Typography
               variant="h4"
               fontWeight="bold"
@@ -164,7 +166,7 @@ export default function ProjectAPaulo() {
                   "This includes support with home renovations, cleaning, and facilitating access to rehabilitation services.",
               },
             ].map(({ title, description }) => (
-              <Grid item xs={12} sm={6} md={4} key={title}>
+              <Grid size={{ xs: 12, sm: 6, md: 4 }} key={title}>
                 <Card
                   sx={{
                     p: 3,
@@ -187,14 +189,15 @@ export default function ProjectAPaulo() {
           </Grid>
         </Box>
 
-        <Grid item xs={12} md={6}>
+        <Box sx={{ maxWidth: 720, mx: "auto" }}>
           <Card sx={{ borderRadius: "1rem", overflow: "hidden", boxShadow: 3 }}>
             <img
-              src="photos/4355lecie.jpg"
+              src="/photos/4355lecie.jpg"
+              alt="Projekt a Paulo volunteers"
               style={{ width: "100%", height: "auto", display: "block" }}
             />
           </Card>
-        </Grid>
+        </Box>
         <Box mt={6}>
           <Typography
             variant="h5"

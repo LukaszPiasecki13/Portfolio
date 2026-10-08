@@ -1,17 +1,8 @@
 import React from "react";
-import {
-  Box,
-  Drawer,
-  Avatar,
-  Typography,
-  Badge,
-  Chip,
-  Card,
-  CardContent,
-  Stack,
-  Divider,
-} from "@mui/material";
-import { MapPin, Calendar, Briefcase } from "lucide-react";
+import { Box, Avatar, Typography, Card, CardContent, Stack } from "@mui/material";
+import { MapPin, Briefcase } from "lucide-react";
+import { profile } from "../data/profile";
+import { SkillGroupList } from "./SkillGroupList";
 
 export default function Sidebar() {
   return (
@@ -27,101 +18,41 @@ export default function Sidebar() {
         overflowY: "auto",
       }}
     >
-      <Card sx={{ mb: 2
-
-       }}>
+      <Card sx={{ mb: 2 }}>
         <CardContent sx={{ textAlign: "center" }}>
           <Avatar
-            src="images/my_image.png"
+            src={profile.photoUrl}
+            alt={profile.name}
             sx={{ width: 96, height: 96, mx: "auto", mb: 2 }}
-          >
-          </Avatar>
-          <Typography
-            variant="h6"
-            component="h2"
-            gutterBottom
-            fontWeight="bold"
-          >
-            Łukasz Piasecki
+          />
+          <Typography variant="h6" component="h2" gutterBottom fontWeight="bold">
+            {profile.name}
           </Typography>
           <Typography variant="body2" color="text.secondary" gutterBottom>
-            Software Engineer
+            {profile.title}
           </Typography>
 
-          <Stack
-            spacing={1}
-            alignItems="center"
-            color="text.secondary"
-            sx={{ mt: 2 }}
-          >
+          <Stack spacing={1} alignItems="center" color="text.secondary" sx={{ mt: 2 }}>
             <Stack direction="row" spacing={1} alignItems="center">
               <MapPin size={18} />
-              <Typography variant="body2">Poland, Netherlands</Typography>
+              <Typography variant="body2">{profile.location}</Typography>
             </Stack>
             <Stack direction="row" spacing={1} alignItems="center">
               <Briefcase size={18} />
-              <Typography variant="body2">ABB Poland - R&D</Typography>
-            </Stack>
-            <Stack direction="row" spacing={1} alignItems="center">
-              <Calendar size={18} />
-              <Typography variant="body2">4+ years of experience</Typography>
+              <Typography variant="body2">{profile.currentCompany}</Typography>
             </Stack>
           </Stack>
         </CardContent>
       </Card>
 
-      <Card >
+      <Card>
         <CardContent>
-          <Typography variant="subtitle1" fontWeight="bold" gutterBottom>
-            Programming
+          <Typography variant="subtitle1" component="h2" fontWeight="bold" gutterBottom>
+            Skills
           </Typography>
-
-          <Typography
-            variant="body2"
-            fontWeight="bold"
-            gutterBottom
-            sx={{ mt: 2 }}
-          >
-            Python
-          </Typography>
-          <Stack direction="row" spacing={0} flexWrap="wrap" gap={1}>
-            {[
-              "Django",
-              "Django REST",
-              "Pandas",
-              "NumPy",
-              "SciPy",
-              "PyTest",
-              "Plotly",
-              "PyTorch",
-              "RobotFramework",
-              "Appium",
-              "Selenium",
-              "Jupyter Notebook",
-              "Matplotlib",
-              "PyQt5",
-            ].map((tech) => (
-              <Chip key={tech} label={tech} variant="outlined" />
-            ))}
-          </Stack>
-
-          <Typography
-            variant="body2"
-            fontWeight="bold"
-            gutterBottom
-            sx={{ mt: 2 }}
-          >
-            Other Languages
-          </Typography>
-          <Stack direction="row" spacing={0} flexWrap="wrap" gap={1}>
-            {["SQL", "JavaScript", "HTML5", "C#", "C++", "VHDL"].map((lang) => (
-              <Chip key={lang} label={lang} variant="outlined" />
-            ))}
-          </Stack>
+          <SkillGroupList />
         </CardContent>
       </Card>
-
-      
     </Box>
   );
 }

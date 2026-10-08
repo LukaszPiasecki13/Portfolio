@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import {
   AppBar,
   Toolbar,
@@ -6,22 +6,33 @@ import {
   Box,
   IconButton,
   Link as MuiLink,
+  Drawer,
+  List,
+  ListItemButton,
+  ListItemText,
 } from "@mui/material";
-import { GitHub, LinkedIn, Mail } from "@mui/icons-material";
+import { GitHub, LinkedIn, Mail, Menu as MenuIcon } from "@mui/icons-material";
 import { Link as RouterLink, useLocation, useNavigate } from "react-router-dom";
+import { navItems, profile } from "../data/profile";
+
+const linkSx = {
+  color: "#cbd5e1",
+  fontWeight: 500,
+  "&:hover": { color: "#60a5fa" },
+  transition: "color 0.2s",
+};
 
 export default function Topbar() {
-  const navigate = useNavigate();     
+  const navigate = useNavigate();
   const location = useLocation();
+  const [drawerOpen, setDrawerOpen] = useState(false);
 
-  const handleNavClick = (sectionId) => {
+  const goToSection = (sectionId) => {
+    setDrawerOpen(false);
     if (location.pathname === "/") {
-      const element = document.getElementById(sectionId);
-      if (element) {
-        element.scrollIntoView({ behavior: "smooth" });
-      }
+      document.getElementById(sectionId)?.scrollIntoView({ behavior: "smooth" });
     } else {
-      navigate("/", { state: { scrollTo: sectionId } });
+      navigate(`/#${sectionId}`);
     }
   };
 
@@ -35,107 +46,102 @@ export default function Topbar() {
         borderBottom: "1px solid rgba(100,116,139,0.2)",
       }}
     >
-      <Toolbar
-        sx={{
-          position: "relative",
-          justifyContent: "space-between",
-          alignItems: "center",
-        }}
-      >
-        {/* Logo */}
-        <Typography
-          variant="h6"
-          noWrap
-          sx={{
-            fontWeight: "bold",
-            background: "linear-gradient(to right, #2563eb, #14b8a6)",
-            WebkitBackgroundClip: "text",
-            WebkitTextFillColor: "transparent",
-            fontSize: "1.5rem",
-          }}
-        >
-          Portfolio
-        </Typography>
+      <Toolbar sx={{ justifyContent: "space-between", alignItems: "center" }}>
+        <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
+          <IconButton
+            aria-label="Open navigation menu"
+            onClick={() => setDrawerOpen(true)}
+            sx={{ display: { xs: "inline-flex", md: "none" }, color: "#cbd5e1" }}
+          >
+            <MenuIcon />
+          </IconButton>
+          <Typography
+            variant="h6"
+            noWrap
+            component={RouterLink}
+            to="/"
+            sx={{
+              fontWeight: "bold",
+              textDecoration: "none",
+              background: "linear-gradient(to right, #2563eb, #14b8a6)",
+              WebkitBackgroundClip: "text",
+              WebkitTextFillColor: "transparent",
+              fontSize: "1.5rem",
+            }}
+          >
+            {profile.name}
+          </Typography>
+        </Box>
 
         <Box
-          sx={{
-            position: "absolute",
-            left: "50%",
-            transform: "translateX(-50%)",
-            display: { xs: "none", md: "flex" },
-            gap: 3,
-          }}
+          component="nav"
+          aria-label="Main navigation"
+          sx={{ display: { xs: "none", md: "flex" }, gap: 3 }}
         >
-          {[
-            "Home",
-            "About",
-            "Projects",
-            "Skills",
-            "Certificates",
-            "Contact",
-          ].map((label) => (
+          {navItems.filter(({ smallOnly }) => !smallOnly).map(({ label, id }) => (
             <MuiLink
-              key={label}
+              key={id}
               component="button"
-              onClick={() => handleNavClick(label.toLowerCase())}
+              onClick={() => goToSection(id)}
               underline="none"
-              sx={{
-                color: "#cbd5e1",
-                fontWeight: 500,
-                "&:hover": { color: "#60a5fa" },
-                transition: "color 0.2s",
-                background: "none",
-                border: "none",
-                cursor: "pointer",
-              }}
+              sx={{ ...linkSx, background: "none", border: "none", cursor: "pointer" }}
             >
               {label}
             </MuiLink>
           ))}
-        </Box>
-
-        <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
-          <MuiLink
-            component={RouterLink}
-            to="/projectapaulo"
-            underline="none"
-            sx={{
-              color: "#cbd5e1",
-              fontWeight: 500,
-              "&:hover": { color: "#60a5fa" },
-              transition: "color 0.2s",
-              display: { xs: "none", md: "inline" },
-              mr: 10,
-            }}
-          >
+          <MuiLink component={RouterLink} to="/projectapaulo" underline="none" sx={linkSx}>
             Project a Paulo
           </MuiLink>
+        </Box>
 
+        <Box sx={{ display: "flex", alignItems: "center", gap: 1 }}>
           <IconButton
             component="a"
-            href="https://github.com/LukaszPiasecki13"
+            href={profile.github}
             target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub"
             sx={{ color: "#94a3b8", "&:hover": { color: "#ffffff" } }}
           >
             <GitHub fontSize="small" />
           </IconButton>
           <IconButton
             component="a"
-            href="https://www.linkedin.com/in/lukasz-piasecki-894768208/"
+            href={profile.linkedin}
             target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn"
             sx={{ color: "#94a3b8", "&:hover": { color: "#ffffff" } }}
           >
             <LinkedIn fontSize="small" />
           </IconButton>
           <IconButton
             component="a"
-            href="mailto:lukasz.piasecki99@gmail.com"
+            href={`mailto:${profile.email}`}
+            aria-label="Email"
             sx={{ color: "#94a3b8", "&:hover": { color: "#ffffff" } }}
           >
             <Mail fontSize="small" />
           </IconButton>
         </Box>
       </Toolbar>
+
+      <Drawer anchor="left" open={drawerOpen} onClose={() => setDrawerOpen(false)}>
+        <List sx={{ width: 240 }}>
+          {navItems.map(({ label, id }) => (
+            <ListItemButton key={id} onClick={() => goToSection(id)}>
+              <ListItemText primary={label} />
+            </ListItemButton>
+          ))}
+          <ListItemButton
+            component={RouterLink}
+            to="/projectapaulo"
+            onClick={() => setDrawerOpen(false)}
+          >
+            <ListItemText primary="Project a Paulo" />
+          </ListItemButton>
+        </List>
+      </Drawer>
     </AppBar>
   );
 }

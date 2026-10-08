@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React from "react";
 import {
   Box,
   Container,
@@ -138,7 +138,7 @@ export function DebugReportingApp({ open, onClose }) {
 
         <Box sx={{ textAlign: "center", maxWidth: "100%", mb: 6 }}>
           <img
-            src="images/DebugReportingApp/phenomena_analysis.jpg"
+            src="/images/DebugReportingApp/phenomena_analysis.jpg"
             alt="Phenomena analysis"
             style={{
               width: "50%",
@@ -181,7 +181,7 @@ export function DebugReportingApp({ open, onClose }) {
 
             <Grid container spacing={6} sx={{ mt: 2 }}>
               {/* Backend Architecture */}
-              <Grid item xs={12} md={6}>
+              <Grid size={{ xs: 12, md: 6 }}>
                 <Typography
                   variant="h6"
                   gutterBottom
@@ -209,7 +209,7 @@ export function DebugReportingApp({ open, onClose }) {
               </Grid>
 
               {/* Infrastructure & Data Processing */}
-              <Grid item xs={12} md={6}>
+              <Grid size={{ xs: 12, md: 6 }}>
                 <Typography
                   variant="h6"
                   gutterBottom
@@ -247,7 +247,7 @@ export function DebugReportingApp({ open, onClose }) {
           Key Features
         </Typography>
         <Grid container spacing={3} justifyContent="center" sx={{ mb: 6 }}>
-          <Grid item xs={12} md={6} lg={4}>
+          <Grid size={{ xs: 12, md: 6, lg: 4 }}>
             <Card elevation={2} sx={{ maxWidth: 350, height: 200 }}>
               <CardContent>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
@@ -264,7 +264,7 @@ export function DebugReportingApp({ open, onClose }) {
             </Card>
           </Grid>
 
-          <Grid item xs={12} md={6} lg={4}>
+          <Grid size={{ xs: 12, md: 6, lg: 4 }}>
             <Card elevation={2} sx={{ maxWidth: 350, height: 200 }}>
               <CardContent>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
@@ -282,7 +282,7 @@ export function DebugReportingApp({ open, onClose }) {
             </Card>
           </Grid>
 
-          <Grid item xs={12} md={6} lg={4}>
+          <Grid size={{ xs: 12, md: 6, lg: 4 }}>
             <Card elevation={2} sx={{ maxWidth: 350, height: 200 }}>
               <CardContent>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
@@ -301,7 +301,7 @@ export function DebugReportingApp({ open, onClose }) {
             </Card>
           </Grid>
 
-          <Grid item xs={12} md={6} lg={4}>
+          <Grid size={{ xs: 12, md: 6, lg: 4 }}>
             <Card elevation={2} sx={{ maxWidth: 350, height: 200 }}>
               <CardContent>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
@@ -319,7 +319,7 @@ export function DebugReportingApp({ open, onClose }) {
             </Card>
           </Grid>
 
-          <Grid item xs={12} md={6} lg={4}>
+          <Grid size={{ xs: 12, md: 6, lg: 4 }}>
             <Card elevation={2} sx={{ maxWidth: 350, height: 200 }}>
               <CardContent>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
@@ -337,7 +337,7 @@ export function DebugReportingApp({ open, onClose }) {
             </Card>
           </Grid>
 
-          <Grid item xs={12} md={6} lg={4}>
+          <Grid size={{ xs: 12, md: 6, lg: 4 }}>
             <Card elevation={2} sx={{ maxWidth: 350, height: 200 }}>
               <CardContent>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
@@ -357,7 +357,7 @@ export function DebugReportingApp({ open, onClose }) {
             </Card>
           </Grid>
 
-          <Grid item xs={12} md={6} lg={4}>
+          <Grid size={{ xs: 12, md: 6, lg: 4 }}>
             <Card elevation={2} sx={{ maxWidth: 350, height: 200 }}>
               <CardContent>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
@@ -377,7 +377,7 @@ export function DebugReportingApp({ open, onClose }) {
             </Card>
           </Grid>
 
-          <Grid item xs={12} md={6} lg={4}>
+          <Grid size={{ xs: 12, md: 6, lg: 4 }}>
             <Card elevation={2} sx={{ maxWidth: 350, height: 200 }}>
               <CardContent>
                 <Box sx={{ display: "flex", alignItems: "center", mb: 2 }}>
@@ -399,7 +399,7 @@ export function DebugReportingApp({ open, onClose }) {
         {/* Screenshot  */}
                 <Box sx={{ textAlign: "center", maxWidth: "100%", mb: 6 }}>
           <img
-            src="images\DebugReportingApp\report_view.png"
+            src="/images/DebugReportingApp/report_view.png"
             alt="Phenomena analysis"
             style={{
               width: "100%",

@@ -1,31 +1,21 @@
 import React from "react";
-import {
-  Box,
-  Typography,
-  Grid,
-  Link,
-  IconButton,
-  Divider,
-} from "@mui/material";
+import { Box, Typography, Grid, Link, IconButton, Divider } from "@mui/material";
 import { GitHub, LinkedIn, Mail } from "@mui/icons-material";
 import { useNavigate, useLocation } from "react-router-dom";
+import { navItems, profile } from "../data/profile";
+
+const iconSx = { color: "grey.400", "&:hover": { color: "common.white" } };
 
 export default function Footer() {
   const navigate = useNavigate();
   const location = useLocation();
 
-  const handleNavClick = (hash) => (event) => {
+  const handleNavClick = (id) => (event) => {
     event.preventDefault();
-
     if (location.pathname === "/") {
-      // Jesteśmy na stronie głównej — przewiń do sekcji
-      const element = document.querySelector(hash);
-      if (element) {
-        element.scrollIntoView({ behavior: "smooth" });
-      }
+      document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
     } else {
-      // Inna strona — przejdź na główną z hash, scroll zrobi Home.jsx
-      navigate(`/${hash}`);
+      navigate(`/#${id}`);
     }
   };
 
@@ -35,13 +25,13 @@ export default function Footer() {
       sx={{
         bgcolor: "grey.900",
         color: "common.white",
-        py: 12,
+        py: 10,
         px: { xs: 3, sm: 6, lg: 8 },
       }}
     >
       <Box maxWidth={1200} mx="auto">
         <Grid container spacing={8}>
-          <Grid item xs={12} md={4} maxWidth={500}>
+          <Grid size={{ xs: 12, md: 5 }}>
             <Typography
               variant="h4"
               fontWeight="bold"
@@ -53,37 +43,31 @@ export default function Footer() {
                 display: "inline-block",
               }}
             >
-              Portfolio
+              {profile.name}
             </Typography>
             <Typography color="grey.400" mt={2}>
-              A passionate Software Developer. If you're interested in working
-              with me or have any questions, please contact me.
+              {profile.title}. If you would like to work together or have any
+              questions, please get in touch.
             </Typography>
           </Grid>
 
-          <Grid item xs={12} md={4}>
+          <Grid size={{ xs: 12, sm: 6, md: 4 }}>
             <Typography variant="h6" fontWeight="600" gutterBottom>
               Quick links
             </Typography>
             <Box display="flex" flexDirection="column" gap={1}>
-              {[
-                { href: "#home", label: "Home" },
-                { href: "#about", label: "About" },
-                { href: "#projects", label: "Projects" },
-                { href: "#skills", label: "Skills" },
-                { href: "#certificates", label: "Certificates" },
-                { href: "#contact", label: "Contact" },
-              ].map(({ href, label }) => (
+              {navItems.map(({ id, label, smallOnly }) => (
                 <Link
-                  key={href}
-                  href={href}
+                  key={id}
+                  href={`#${id}`}
                   underline="hover"
                   color="grey.400"
                   sx={{
                     "&:hover": { color: "common.white" },
                     cursor: "pointer",
+                    display: smallOnly ? { xs: "block", lg: "none" } : "block",
                   }}
-                  onClick={handleNavClick(href)}
+                  onClick={handleNavClick(id)}
                 >
                   {label}
                 </Link>
@@ -91,70 +75,48 @@ export default function Footer() {
             </Box>
           </Grid>
 
-          <Grid
-            item
-            xs={12}
-            md={4}
-            sx={{ display: "flex", justifyContent: "flex-end" }}
-          >
-            <Box sx={{ width: "100%", pl: { md: 30 } }}>
-              <Typography variant="h6" fontWeight="600" gutterBottom>
-                Find me on
-              </Typography>
-              <Box display="flex" gap={2} justifyContent="flex-end">
-                <IconButton
-                  component="a"
-                  href="https://github.com/LukaszPiasecki13"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  sx={{
-                    color: "grey.400",
-                    "&:hover": { color: "common.white" },
-                  }}
-                >
-                  <GitHub />
-                </IconButton>
-                <IconButton
-                  component="a"
-                  href="https://www.linkedin.com/in/lukasz-piasecki-894768208/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  sx={{
-                    color: "grey.400",
-                    "&:hover": { color: "common.white" },
-                  }}
-                >
-                  <LinkedIn />
-                </IconButton>
-                <IconButton
-                  component="a"
-                  href="mailto:lukasz.piasecki99@gmail.com"
-                  sx={{
-                    color: "grey.400",
-                    "&:hover": { color: "common.white" },
-                  }}
-                >
-                  <Mail />
-                </IconButton>
-              </Box>
+          <Grid size={{ xs: 12, sm: 6, md: 3 }}>
+            <Typography variant="h6" fontWeight="600" gutterBottom>
+              Find me on
+            </Typography>
+            <Box display="flex" gap={2}>
+              <IconButton
+                component="a"
+                href={profile.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub"
+                sx={iconSx}
+              >
+                <GitHub />
+              </IconButton>
+              <IconButton
+                component="a"
+                href={profile.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn"
+                sx={iconSx}
+              >
+                <LinkedIn />
+              </IconButton>
+              <IconButton
+                component="a"
+                href={`mailto:${profile.email}`}
+                aria-label="Email"
+                sx={iconSx}
+              >
+                <Mail />
+              </IconButton>
             </Box>
           </Grid>
         </Grid>
 
-        <Divider sx={{ borderColor: "grey.800", my: 8 }} />
+        <Divider sx={{ borderColor: "grey.800", my: 6 }} />
 
-        <Box textAlign="center">
-          <Typography
-            color="grey.400"
-            display="flex"
-            justifyContent="center"
-            alignItems="center"
-            gap={1}
-            variant="body2"
-          >
-            © 2025 Łukasz Piasecki - Portfolio
-          </Typography>
-        </Box>
+        <Typography color="grey.400" textAlign="center" variant="body2">
+          © {new Date().getFullYear()} {profile.name}
+        </Typography>
       </Box>
     </Box>
   );

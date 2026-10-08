@@ -8,57 +8,68 @@ import {
   CardContent,
   TextField,
   Button,
-  InputAdornment,
   Link,
+  Alert,
 } from "@mui/material";
 import { Mail, Phone, LocationOn, Send } from "@mui/icons-material";
-import emailjs from "emailjs-com";
+import emailjs from "@emailjs/browser";
+import { profile } from "../../data/profile";
+
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+const validate = ({ name, email, title, message }) => {
+  const errors = {};
+  if (!name.trim()) errors.name = "Please enter your name.";
+  if (!EMAIL_PATTERN.test(email.trim())) errors.email = "Please enter a valid email address.";
+  if (!title.trim()) errors.title = "Please enter a title.";
+  if (!message.trim()) errors.message = "Please enter a message.";
+  return errors;
+};
 
 export function ContactSection() {
-  const formRef = useRef();
-  const [emailSent, setEmailSent] = useState(false);
+  const formRef = useRef(null);
+  const [status, setStatus] = useState("idle"); // idle | sending | sent | error
+  const [errors, setErrors] = useState({});
+
   const contactInfo = [
     {
       icon: <Mail color="primary" />,
       title: "Email",
-      value: "lukasz.piasecki99@gmail.com",
-      href: "mailto:lukasz.piasecki99@gmail.com",
+      value: profile.email,
+      href: `mailto:${profile.email}`,
     },
     {
       icon: <Phone color="primary" />,
       title: "Phone",
-      value: "+48 736 734 593",
-      href: "tel:+48736734593",
+      value: profile.phone,
+      href: profile.phoneHref,
     },
     {
       icon: <LocationOn color="primary" />,
-      title: "Locations",
-      value: "Poland, Netherlands",
-      href: "#",
+      title: "Location",
+      value: profile.location,
+      href: null,
     },
   ];
 
-  const handleSendEmail = (e) => {
-    e.preventDefault();
+  const handleSendEmail = async (event) => {
+    event.preventDefault();
+    const form = formRef.current;
+    const values = Object.fromEntries(new FormData(form));
+    const validationErrors = validate(values);
+    setErrors(validationErrors);
+    if (Object.keys(validationErrors).length > 0) return;
 
-    emailjs
-      .sendForm(
-        "service_a8o1lbs",
-        "template_sijpyek",
-        formRef.current,
-        "nRagWkW5Cw17IUA37"
-      )
-      .then(
-        (result) => {
-          setEmailSent(true);
-        },
-        (error) => {
-          console.log(error.text);
-          alert("Something went wrong. Please try again.");
-        }
-      );
-
-    e.target.reset();
+    setStatus("sending");
+    try {
+      await emailjs.sendForm("service_a8o1lbs", "template_sijpyek", form, {
+        publicKey: "nRagWkW5Cw17IUA37",
+      });
+      form.reset();
+      setStatus("sent");
+    } catch {
+      setStatus("error");
+    }
   };
 
   return (
@@ -68,39 +79,27 @@ export function ContactSection() {
       sx={{ px: 3, py: 8, maxWidth: 1200, mx: "auto" }}
     >
       <Box textAlign="center" mb={8}>
-        <Typography variant="h3" fontWeight="bold" gutterBottom>
+        <Typography variant="h3" component="h2" fontWeight="bold" gutterBottom>
           Contact
         </Typography>
-        <Typography
-          variant="h6"
-          color="text.secondary"
-          maxWidth={700}
-          mx="auto"
-        >
-          Have a project you'd like to pursue or want to discuss collaboration?
-          Contact me!
+        <Typography variant="h6" component="p" color="text.secondary" maxWidth={700} mx="auto">
+          Have a project in mind or want to discuss collaboration? Get in touch.
         </Typography>
       </Box>
 
-      <Grid
-        container
-        spacing={6}
-        justifyContent="space-between"
-        alignItems="flex-start"
-      >
-        {/* Info kontaktowe */}
-        <Grid item xs={12} lg={6}>
+      <Grid container spacing={6} justifyContent="space-between" alignItems="flex-start">
+        <Grid size={{ xs: 12, lg: 5 }}>
           <Typography variant="h5" fontWeight="600" mb={4}>
             Contact Information
           </Typography>
           <Box display="flex" flexDirection="column" gap={3} mb={4}>
-            {contactInfo.map(({ icon, title, value, href }, index) => (
-              <Box key={index} display="flex" alignItems="center" gap={2}>
+            {contactInfo.map(({ icon, title, value, href }) => (
+              <Box key={title} display="flex" alignItems="center" gap={2}>
                 <Box
                   sx={{
                     width: 48,
                     height: 48,
-                    bgcolor: "primary.light",
+                    bgcolor: "action.hover",
                     borderRadius: 2,
                     display: "flex",
                     alignItems: "center",
@@ -111,36 +110,39 @@ export function ContactSection() {
                 </Box>
                 <Box>
                   <Typography fontWeight={500}>{title}</Typography>
-                  <Link
-                    href={href}
-                    underline="hover"
-                    color="text.secondary"
-                    sx={{ "&:hover": { color: "primary.main" } }}
-                  >
-                    {value}
-                  </Link>
+                  {href ? (
+                    <Link
+                      href={href}
+                      underline="hover"
+                      color="text.secondary"
+                      sx={{ "&:hover": { color: "primary.main" } }}
+                    >
+                      {value}
+                    </Link>
+                  ) : (
+                    <Typography color="text.secondary">{value}</Typography>
+                  )}
                 </Box>
               </Box>
             ))}
           </Box>
         </Grid>
 
-        {emailSent ? (
-          <Box textAlign="center" py={4}>
-            <Typography variant="h6" color="success.main" fontWeight="bold">
-              ✅ Message sent successfully!
-            </Typography>
-            <Typography variant="body1" color="text.secondary" mt={1}>
-              Thank you for reaching out! I will get back to you as soon as
-              possible.
-            </Typography>
-          </Box>
-        ) : (
-          <Grid>
+        <Grid size={{ xs: 12, lg: 7 }}>
+          {status === "sent" ? (
+            <Box textAlign="center" py={4}>
+              <Typography variant="h6" color="success.main" fontWeight="bold">
+                Message sent successfully!
+              </Typography>
+              <Typography variant="body1" color="text.secondary" mt={1}>
+                Thank you for reaching out! I will get back to you as soon as possible.
+              </Typography>
+            </Box>
+          ) : (
             <Card>
               <CardHeader
                 title={
-                  <Typography variant="h6" fontWeight="bold">
+                  <Typography variant="h6" component="h3" fontWeight="bold">
                     Send a Message
                   </Typography>
                 }
@@ -155,55 +157,70 @@ export function ContactSection() {
                   onSubmit={handleSendEmail}
                 >
                   <Grid container spacing={2}>
-                    <Grid item xs={12} sm={6}>
+                    <Grid size={{ xs: 12, sm: 6 }}>
                       <TextField
                         fullWidth
+                        required
                         label="Name"
-                        variant="outlined"
                         name="name"
+                        error={Boolean(errors.name)}
+                        helperText={errors.name}
                       />
                     </Grid>
-                    <Grid item xs={12} sm={6}>
+                    <Grid size={{ xs: 12, sm: 6 }}>
                       <TextField
                         fullWidth
+                        required
                         label="Email"
                         name="email"
                         type="email"
-                        variant="outlined"
+                        error={Boolean(errors.email)}
+                        helperText={errors.email}
                       />
                     </Grid>
                   </Grid>
 
                   <TextField
                     fullWidth
+                    required
                     label="Title"
-                    variant="outlined"
                     name="title"
+                    error={Boolean(errors.title)}
+                    helperText={errors.title}
                   />
 
                   <TextField
                     fullWidth
+                    required
                     label="Message"
-                    variant="outlined"
                     name="message"
                     multiline
                     rows={5}
+                    error={Boolean(errors.message)}
+                    helperText={errors.message}
                   />
+
+                  {status === "error" && (
+                    <Alert severity="error">
+                      Something went wrong. Please try again or write to {profile.email}.
+                    </Alert>
+                  )}
 
                   <Button
                     type="submit"
                     variant="contained"
                     size="large"
                     startIcon={<Send />}
+                    disabled={status === "sending"}
                     fullWidth
                   >
-                    Send
+                    {status === "sending" ? "Sending..." : "Send"}
                   </Button>
                 </Box>
               </CardContent>
             </Card>
-          </Grid>
-        )}
+          )}
+        </Grid>
       </Grid>
     </Box>
   );

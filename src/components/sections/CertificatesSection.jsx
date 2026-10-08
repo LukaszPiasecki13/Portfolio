@@ -6,53 +6,14 @@ import {
   Typography,
   Grid,
   Box,
-  LinearProgress,
   CardMedia,
-  Chip,
   Button,
   Stack,
 } from "@mui/material";
-import { ExternalLink, Github } from "lucide-react";
+import { Award, ExternalLink } from "lucide-react";
+import { certificates, education } from "../../data/profile";
 
 export function CertificatesSection() {
-  const certificates = [
-    {
-      title: "ISTQB® Certified Tester Foundation Level ",
-      issuer: "SJSI",
-      date: "May 2024",
-      link: "pdfs/CTFL4-2024-22325-SJSI_EN_Lukasz_Piasecki.pdf",
-      image: "images/istqb.jpg",
-    },
-    {
-      title: "Big Data processing using Apache Spark",
-      issuer: "Bottega IT Minds",
-      date: "Sep. 2023",
-      link: "pdfs/Big_data_certyfikat Łukasz Piasecki.pdf",
-      image: "images/illu_apache_spark-28.png",
-    },
-    {
-      title: "AgilePM Agile Project Management",
-      issuer: "APMG International",
-      date: "Nov. 2023",
-      link: "https://www.credly.com/badges/91c2c41b-dd4d-4623-83c0-e0b82b67c198/public_url",
-      image: "images/agile.png",
-    },
-    {
-      title: "PRINCE2® Cerificate Foundation",
-      issuer: "PeopleCert",
-      date: "Nov. 2023",
-      link: "pdfs/Prince_2_PM_Certyfikat.pdf",
-      image: "images/PRINCE2-Project-Management-PRINCE2-7-Foundation.png",
-    },
-    {
-      title: "Python for Intermediate Users",
-      issuer: "Rafal Mobilo",
-      date: "Nov. 2022",
-      link: "https://www.udemy.com/certificate/UC-04ccbb30-4eb7-4fae-baa5-e270557a0ad8/",
-      image: "images/python.png",
-    },
-  ];
-
   return (
     <Box
       component="section"
@@ -60,107 +21,101 @@ export function CertificatesSection() {
       sx={{ px: 3, py: 8, maxWidth: 1200, mx: "auto" }}
     >
       <Box textAlign="center" mb={6}>
-        <Typography variant="h3" fontWeight="bold" gutterBottom>
-          Certificates
+        <Typography variant="h3" component="h2" fontWeight="bold" gutterBottom>
+          Education & Certificates
         </Typography>
       </Box>
 
+      <Grid container spacing={3} justifyContent="center" mb={6}>
+        {education.map(({ school, degree, period }) => (
+          <Grid size={{ xs: 12, md: 6 }} key={degree}>
+            <Card variant="outlined" sx={{ p: 3, height: "100%" }}>
+              <Typography variant="h6" component="h3" fontWeight="bold">
+                {degree}
+              </Typography>
+              <Typography color="text.secondary">
+                {school} · {period}
+              </Typography>
+            </Card>
+          </Grid>
+        ))}
+      </Grid>
+
       <Grid container spacing={4} justifyContent="center">
-        {certificates.map((cert, index) => (
-          <Grid item xs={12} sm={6} md={4} key={index}>
+        {certificates.map(({ title, issuer, date, link, image }) => (
+          <Grid size={{ xs: 12, sm: 6, md: 4 }} key={title}>
             <Card
               variant="outlined"
               sx={{
                 overflow: "hidden",
                 transition: "box-shadow 0.3s",
                 "&:hover": { boxShadow: 6 },
-                width: 300,
                 height: "100%",
                 display: "flex",
                 flexDirection: "column",
               }}
             >
-              <Box
-                sx={{
-                  position: "relative",
-                  overflow: "hidden",
-                  pt: "56.25%",
-                  backgroundColor: "background.paper",
-                }}
-              >
-                <CardMedia
-                  component="img"
-                  image={cert.image}
-                  alt={cert.title}
-                  sx={{
-                    position: "absolute",
-                    top: 0,
-                    left: 0,
-                    width: "100%",
-                    height: "100%",
-                    objectFit: "contain",
-                    transition: "transform 0.3s",
-                    "&:hover": {
-                      transform: "scale(1.05)",
-                    },
-                    p: 2,
-                    backgroundColor: "background.default",
-                  }}
-                />
+              <Box sx={{ position: "relative", pt: "56.25%", backgroundColor: "background.paper" }}>
+                {!image && (
+                  <Box
+                    sx={{
+                      position: "absolute",
+                      inset: 0,
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      color: "text.secondary",
+                    }}
+                  >
+                    <Award size={56} aria-hidden="true" />
+                  </Box>
+                )}
+                {image && (
+                  <CardMedia
+                    component="img"
+                    image={image}
+                    alt={title}
+                    sx={{
+                      position: "absolute",
+                      top: 0,
+                      left: 0,
+                      width: "100%",
+                      height: "100%",
+                      objectFit: "contain",
+                      p: 2,
+                      backgroundColor: "background.default",
+                    }}
+                  />
+                )}
               </Box>
 
               <CardHeader
                 title={
-                  <Typography variant="h6" fontWeight="bold">
-                    {cert.title}
+                  <Typography variant="h6" component="h3" fontWeight="bold">
+                    {title}
                   </Typography>
                 }
-                subheader={
-                  <Typography variant="body2" color="text.secondary">
-                    {cert.issuer}
-                  </Typography>
-                }
+                subheader={issuer}
               />
 
-              <CardContent
-                sx={{
-                  display: "flex",
-                  flexDirection: "column",
-                  flexGrow: 1,
-                }}
-              >
-                <Typography
-                  variant="body2"
-                  color="text.secondary"
-                  sx={{ mb: 2 }}
-                >
-                  {cert.date}
+              <CardContent sx={{ display: "flex", flexDirection: "column", flexGrow: 1 }}>
+                <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
+                  {date}
                 </Typography>
-
-                <Stack direction="row" spacing={2} mt="auto">
-                  {cert.link.endsWith(".pdf") ? (
+                {link && (
+                  <Stack direction="row" mt="auto">
                     <Button
                       variant="contained"
                       size="small"
-                      onClick={() => window.open(cert.link, "_blank")}
-                      startIcon={<ExternalLink size={16} />}
-                    >
-                      View Certificate
-                    </Button>
-                  ) : (
-                    <Button
-                      variant="contained"
-                      size="small"
-                      href={cert.link !== "#" ? cert.link : undefined}
+                      href={link}
                       target="_blank"
                       rel="noopener noreferrer"
-                      disabled={cert.link === "#"}
                       startIcon={<ExternalLink size={16} />}
                     >
                       View Certificate
                     </Button>
-                  )}
-                </Stack>
+                  </Stack>
+                )}
               </CardContent>
             </Card>
           </Grid>
