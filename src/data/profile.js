@@ -124,6 +124,8 @@ export const projects = [
 // Core stack shown prominently; everything else is "also worked with".
 export const primarySkills = [
   "Python",
+  "JavaScript",
+  "SQL",
   "FastAPI",
   "Django REST",
   "PostgreSQL",
@@ -138,7 +140,7 @@ export const primarySkills = [
 ];
 
 export const skillGroups = [
-  { title: "Languages", items: ["JavaScript", "SQL", "C++", "C#"] },
+  { title: "Languages", items: ["C++", "C#"] },
   { title: "Data stores", items: ["MySQL", "Redis"] },
   { title: "Cloud & DevOps", items: ["GCP", "Azure", "Terraform", "Git", "Linux", "Bash"] },
   { title: "Data", items: ["Pandas", "NumPy", "SciPy", "Jupyter"] },
