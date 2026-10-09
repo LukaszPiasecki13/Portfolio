@@ -1,6 +1,6 @@
 import React from "react";
 import { Box, Typography, Button, Stack } from "@mui/material";
-import { Message, Download, KeyboardArrowDown } from "@mui/icons-material";
+import { Message, Download, KeyboardArrowDown, GitHub, LinkedIn } from "@mui/icons-material";
 import { profile, stats } from "../../data/profile";
 
 export function HelloSection() {
@@ -34,12 +34,28 @@ export function HelloSection() {
             Hi, I'm {profile.firstName}
           </Typography>
           <Typography
+            variant="overline"
+            component="p"
+            sx={{ color: "success.light", letterSpacing: 1.5, mb: 1 }}
+          >
+            ● {profile.availability}
+          </Typography>
+          <Typography
             variant="h5"
             component="p"
             fontWeight={600}
             sx={{ mb: 2 }}
           >
             {profile.title}
+          </Typography>
+          <Typography
+            variant="h6"
+            component="p"
+            maxWidth={800}
+            mx="auto"
+            sx={{ mb: 2, lineHeight: 1.5, fontWeight: 500 }}
+          >
+            {profile.headline}
           </Typography>
           <Typography
             variant="h6"
@@ -75,7 +91,7 @@ export function HelloSection() {
           direction={{ xs: "column", sm: "row" }}
           spacing={3}
           justifyContent="center"
-          mb={8}
+          mb={3}
         >
           <Button
             variant="contained"
@@ -100,12 +116,36 @@ export function HelloSection() {
           </Button>
         </Stack>
 
+        <Stack direction="row" spacing={2} justifyContent="center" mb={5}>
+          <Button
+            component="a"
+            href={profile.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            startIcon={<GitHub />}
+            color="inherit"
+          >
+            GitHub
+          </Button>
+          <Button
+            component="a"
+            href={profile.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            startIcon={<LinkedIn />}
+            color="inherit"
+          >
+            LinkedIn
+          </Button>
+        </Stack>
+
         <Box
           component="button"
           type="button"
           aria-label="Scroll to About section"
           sx={{
             animation: "bounce 2s infinite",
+            "@media (prefers-reduced-motion: reduce)": { animation: "none" },
             display: "flex",
             justifyContent: "center",
             cursor: "pointer",

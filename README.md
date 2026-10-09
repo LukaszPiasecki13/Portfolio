@@ -20,3 +20,6 @@ update that file and replace the PDF in `public/pdfs/` (the path is `profile.cvU
 
 `vercel.json` rewrites unknown paths to `index.html` so client-side routes such as
 `/projectapaulo` work on refresh.
+
+`public/robots.txt` and `public/sitemap.xml` are static; add new routes to the sitemap. Skills are split into
+`primarySkills` (core stack) and `skillGroups` ("also worked with") in `profile.js`.

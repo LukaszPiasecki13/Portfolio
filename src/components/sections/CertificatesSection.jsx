@@ -73,6 +73,7 @@ export function CertificatesSection() {
                 {image && (
                   <CardMedia
                     component="img"
+                    loading="lazy"
                     image={image}
                     alt={title}
                     sx={{

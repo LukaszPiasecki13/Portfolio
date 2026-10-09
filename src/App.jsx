@@ -1,9 +1,9 @@
-import React from "react";
+import React, { lazy, Suspense } from "react";
 import { BrowserRouter, Routes, Route, Link as RouterLink } from "react-router-dom";
 import Topbar from "./components/Topbar";
 import Sidebar from "./components/Sidebar";
 import Home from "./pages/Home";
-import ProjectAPaulo from "./pages/ProjectAPaulo";
+const ProjectAPaulo = lazy(() => import("./pages/ProjectAPaulo"));
 import Footer from "./components/Footer";
 import { ThemeProvider, createTheme } from "@mui/material/styles";
 import { CssBaseline, Box, Typography, Link } from "@mui/material";
@@ -64,7 +64,14 @@ export default function App() {
             <Box component="main" sx={{ flexGrow: 1, p: 3, mt: "64px" }}>
               <Routes>
                 <Route path="/" element={<Home />} />
-                <Route path="/projectapaulo" element={<ProjectAPaulo />} />
+                <Route
+                  path="/projectapaulo"
+                  element={
+                    <Suspense fallback={null}>
+                      <ProjectAPaulo />
+                    </Suspense>
+                  }
+                />
                 <Route
                   path="*"
                   element={

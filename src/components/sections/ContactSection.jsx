@@ -11,8 +11,7 @@ import {
   Link,
   Alert,
 } from "@mui/material";
-import { Mail, Phone, LocationOn, Send } from "@mui/icons-material";
-import emailjs from "@emailjs/browser";
+import { Mail, LinkedIn, LocationOn, Send } from "@mui/icons-material";
 import { profile } from "../../data/profile";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -39,10 +38,10 @@ export function ContactSection() {
       href: `mailto:${profile.email}`,
     },
     {
-      icon: <Phone color="primary" />,
-      title: "Phone",
-      value: profile.phone,
-      href: profile.phoneHref,
+      icon: <LinkedIn color="primary" />,
+      title: "LinkedIn",
+      value: "Łukasz Piasecki",
+      href: profile.linkedin,
     },
     {
       icon: <LocationOn color="primary" />,
@@ -56,12 +55,19 @@ export function ContactSection() {
     event.preventDefault();
     const form = formRef.current;
     const values = Object.fromEntries(new FormData(form));
+    // Honeypot: real users never fill this hidden field, bots usually do.
+    if (values.website) {
+      form.reset();
+      setStatus("sent");
+      return;
+    }
     const validationErrors = validate(values);
     setErrors(validationErrors);
     if (Object.keys(validationErrors).length > 0) return;
 
     setStatus("sending");
     try {
+      const { default: emailjs } = await import("@emailjs/browser");
       await emailjs.sendForm("service_a8o1lbs", "template_sijpyek", form, {
         publicKey: "nRagWkW5Cw17IUA37",
       });
@@ -156,6 +162,14 @@ export function ContactSection() {
                   ref={formRef}
                   onSubmit={handleSendEmail}
                 >
+                  <input
+                    type="text"
+                    name="website"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    aria-hidden="true"
+                    style={{ position: "absolute", left: "-9999px", opacity: 0 }}
+                  />
                   <Grid container spacing={2}>
                     <Grid size={{ xs: 12, sm: 6 }}>
                       <TextField

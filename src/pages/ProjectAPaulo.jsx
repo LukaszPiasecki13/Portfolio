@@ -86,6 +86,7 @@ export default function ProjectAPaulo() {
               sx={{ borderRadius: "1rem", overflow: "hidden", boxShadow: 3 }}
             >
               <img
+                loading="lazy"
                 src="/photos/435498756_308563108723295_2036732584030555661_n.jpg"
                 alt="Projekt a Paulo volunteers"
                 style={{ width: "100%", height: "auto", display: "block" }}
@@ -107,6 +108,7 @@ export default function ProjectAPaulo() {
               sx={{ borderRadius: "1rem", overflow: "hidden", boxShadow: 3 }}
             >
               <img
+                loading="lazy"
                 src="/photos/481660407_3974711766095040_3240459738781734265_n.jpg"
                 alt="Projekt a Paulo volunteers"
                 style={{ width: "100%", height: "auto", display: "block" }}
@@ -192,6 +194,7 @@ export default function ProjectAPaulo() {
         <Box sx={{ maxWidth: 720, mx: "auto" }}>
           <Card sx={{ borderRadius: "1rem", overflow: "hidden", boxShadow: 3 }}>
             <img
+                loading="lazy"
               src="/photos/4355lecie.jpg"
               alt="Projekt a Paulo volunteers"
               style={{ width: "100%", height: "auto", display: "block" }}

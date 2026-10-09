@@ -8,20 +8,20 @@ export const profile = {
     "Software Engineer with 5+ years of experience designing, building and delivering backend and full-stack systems. I apply GenAI and AI agents to automate software delivery workflows.",
   location: "Poland, Netherlands",
   email: "lukasz.piasecki.dev@gmail.com",
-  phone: "+48 736 734 593",
-  phoneHref: "tel:+48736734593",
   github: "https://github.com/LukaszPiasecki13",
   linkedin: "https://www.linkedin.com/in/lukasz-piasecki-894768208/",
   photoUrl: "/images/my_image.jpg",
   cvUrl: "/pdfs/Lukasz_Piasecki_Software_Engineer_CV_2026.pdf",
   yearsOfExperience: "5+",
   currentCompany: "Deloitte",
+  headline: "I turn complex problems into software that lasts, and put AI agents to work shipping it.",
+  availability: "Open to new opportunities",
 };
 
 export const stats = [
   { value: "5+", label: "years of experience" },
   { value: "~7x", label: "faster selected engineering processes at ABB" },
-  { value: "Tech Owner", label: "CO₂ module at Deloitte" },
+  { value: "2 products", label: "taken to production as architect and lead (commercial + pro bono)" },
 ];
 
 export const experience = [
@@ -71,11 +71,11 @@ export const projects = [
     note: "Commercial project – details limited.",
   },
   {
-    id: "found-tracker",
+    id: "fund-tracker",
     icon: "trending-up",
     image: "/images/FundTracker.png",
     imageBg: "#F6F1E6",
-    title: "Found Tracker",
+    title: "Fund Tracker",
     role: "Architect & developer",
     description:
       "Full-stack investment portfolio platform that I have used for personal portfolio management for over a year.",
@@ -84,8 +84,7 @@ export const projects = [
       "CI, automated testing, strict static analysis, secure authentication and reliable database migrations.",
     ],
     technologies: ["Python", "FastAPI", "PostgreSQL", "React", "TypeScript"],
-    // No public repository link: the previous one is no longer available.
-    githubUrl: null,
+    githubUrl: "https://github.com/LukaszPiasecki13/found-tracker",
   },
   {
     id: "a-paulo",
@@ -122,25 +121,30 @@ export const projects = [
   },
 ];
 
+// Core stack shown prominently; everything else is "also worked with".
+export const primarySkills = [
+  "Python",
+  "FastAPI",
+  "Django REST",
+  "PostgreSQL",
+  "SQLAlchemy",
+  "React",
+  "TypeScript",
+  "Angular",
+  "Docker",
+  "CI/CD",
+  "Pytest",
+  "AI Agents & MCP",
+];
+
 export const skillGroups = [
-  { title: "Languages", items: ["Python", "JavaScript", "SQL", "C++", "C#"] },
-  { title: "Backend", items: ["FastAPI", "Django", "SQLAlchemy", "REST"] },
-  { title: "Frontend", items: ["Angular", "React", "TypeScript"] },
-  { title: "Databases", items: ["PostgreSQL", "MySQL", "Redis"] },
-  {
-    title: "Cloud & DevOps",
-    items: ["GCP", "Azure", "Docker", "CI/CD", "Terraform", "Git", "Linux", "Bash"],
-  },
+  { title: "Languages", items: ["JavaScript", "SQL", "C++", "C#"] },
+  { title: "Data stores", items: ["MySQL", "Redis"] },
+  { title: "Cloud & DevOps", items: ["GCP", "Azure", "Terraform", "Git", "Linux", "Bash"] },
   { title: "Data", items: ["Pandas", "NumPy", "SciPy", "Jupyter"] },
-  {
-    title: "AI",
-    items: ["Agent Orchestration", "MCP", "RAG", "Prompt Engineering", "AI-Assisted SDLC"],
-  },
-  { title: "Testing", items: ["Pytest", "Playwright", "Selenium", "Appium"] },
-  {
-    title: "Management",
-    items: ["Agile", "Scrum", "Technical Ownership", "Business Analysis"],
-  },
+  { title: "AI", items: ["RAG", "Prompt Engineering", "AI-Assisted SDLC"] },
+  { title: "Testing", items: ["Playwright", "Selenium", "Appium"] },
+  { title: "Management", items: ["Agile", "Scrum", "Technical Ownership", "Business Analysis"] },
 ];
 
 export const education = [
@@ -185,7 +189,7 @@ export const certificates = [
     title: "Big Data processing using Apache Spark",
     issuer: "Bottega IT Minds",
     date: "Sep. 2023",
-    link: "/pdfs/Big_data_certyfikat Łukasz Piasecki.pdf",
+    link: "/pdfs/Big_data_certyfikat_Lukasz_Piasecki.pdf",
     image: "/images/illu_apache_spark-28.png",
   },
 ];

@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { lazy, Suspense, useState } from "react";
 import {
   Card,
   CardContent,
@@ -21,7 +21,9 @@ import {
   TrendingUp,
 } from "lucide-react";
 import { projects } from "../../data/profile";
-import { DebugReportingApp } from "../ProjectExtendedPopUp/DebugReportingApp";
+const DebugReportingApp = lazy(() =>
+  import("../ProjectExtendedPopUp/DebugReportingApp").then((m) => ({ default: m.DebugReportingApp })),
+);
 
 const projectIcons = {
   droplets: Droplets,
@@ -80,6 +82,7 @@ export function ProjectsSection() {
                 {project.image ? (
                   <Box
                     component="img"
+                    loading="lazy"
                     src={project.image}
                     alt={project.title}
                     sx={{ height: "100%", width: "100%", objectFit: "contain", p: 2 }}
@@ -169,7 +172,11 @@ export function ProjectsSection() {
         })}
       </Grid>
 
-      <DebugReportingApp open={debugOpen} onClose={() => setDebugOpen(false)} />
+      {debugOpen && (
+        <Suspense fallback={null}>
+          <DebugReportingApp open={debugOpen} onClose={() => setDebugOpen(false)} />
+        </Suspense>
+      )}
     </Box>
   );
 }
