@@ -30,8 +30,9 @@ export const results = [
       "Building backend and full-stack systems at ABB R&D and Deloitte, including two years as an R&D intern.",
   },
   {
-    value: "About 7x faster",
-    label: "Selected engineering processes at ABB R&D after I automated them in Python.",
+    value: "2 products",
+    label:
+      "Taken to production as architect and lead: the commercial Water Monitoring System and the pro bono A Paulo app.",
   },
   {
     value: "863 to 5 queries",
