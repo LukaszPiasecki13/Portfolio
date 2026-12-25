@@ -1,207 +1,244 @@
-// Single source of truth for portfolio content. Mirrors Lukasz_Piasecki_Software_Engineer_CV_2026.pdf.
+// Single source of truth for the home page. Case study pages live in caseStudies.js.
+// Keep facts in line with the CV PDF (profile.cvUrl).
+
+export const siteUrl = "https://lukasz-portfolio.vercel.app";
 
 export const profile = {
   name: "Łukasz Piasecki",
-  firstName: "Łukasz",
-  title: "Software Engineer",
-  summary:
-    "Software Engineer with 5+ years of experience designing, building and delivering backend and full-stack systems. I apply GenAI and AI agents to automate software delivery workflows.",
-  location: "Poland, Netherlands",
+  jobTitle: "Software Engineer",
+  headline: "Python backend engineer, from architecture to production",
+  lead: "I work at Deloitte, where I designed the backend and testing architecture of the Green Data Point application and served as Technical Owner of its CO₂ module. Before that I went from intern to engineer in ABB R&D. I also build workflows and guardrails for AI coding agents and use them in my own projects.",
   email: "lukasz.piasecki.dev@gmail.com",
   github: "https://github.com/LukaszPiasecki13",
   linkedin: "https://www.linkedin.com/in/lukasz-piasecki-894768208/",
-  photoUrl: "/images/my_image.jpg",
+  photoUrl: "/images/lukasz-piasecki.jpg",
   cvUrl: "/pdfs/Lukasz_Piasecki_Software_Engineer_CV_2026.pdf",
-  yearsOfExperience: "5+",
-  currentCompany: "Deloitte",
-  headline: "I turn complex problems into software that lasts, and put AI agents to work shipping it.",
-  availability: "Open to new opportunities",
 };
 
-export const stats = [
-  { value: "5+", label: "years of experience" },
-  { value: "~7x", label: "faster selected engineering processes at ABB" },
-  { value: "2 products", label: "taken to production as architect and lead (commercial + pro bono)" },
+export const quickFacts = [
+  { label: "Now", value: "Deloitte, Software Engineer" },
+  { label: "Before", value: "ABB R&D, IT Systems Engineer" },
+  { label: "Core stack", value: "Python, FastAPI, Django REST, PostgreSQL, React, Angular" },
+  { label: "Based in", value: "Poland and the Netherlands" },
+  { label: "Status", value: "Open to new opportunities" },
 ];
 
-export const experience = [
+export const results = [
   {
-    company: "Deloitte",
-    role: "Software Engineer | Technical Ownership",
-    period: "2025 – present",
-    bullets: [
-      "Designed the backend and testing architecture of the Green Data Point application, defining component boundaries, separation of responsibilities and applicable design patterns.",
-      "Implemented features using Python, FastAPI, Angular, JavaScript and SQL, covering business logic, REST APIs, database solutions, automated testing, CI/CD and deployments.",
-      "Served as the Technical Owner of the CO₂ module, leading technical and architectural decisions, development planning and code reviews, and streamlining the team's operating model and Scrum ceremonies.",
-      "Collaborated with the Product Owner and business team, turning requirements, dependencies and risks into implementation plans.",
-      "Temporarily took over Project Manager responsibilities, coordinating priorities, team activities and project communication, and representing the technical team in client discussions.",
-      "Designed GenAI solutions and AI agents to automate requirements analysis, implementation, test generation and code reviews, using agent orchestration, MCP, RAG and integrations with SDLC tools.",
-    ],
-    tags: ["Python", "FastAPI", "Angular", "SQL", "CI/CD"],
+    value: "5+ years",
+    label:
+      "Building backend and full-stack systems at ABB R&D and Deloitte, including two years as an R&D intern.",
   },
   {
-    company: "ABB R&D",
-    role: "IT Systems Engineer (2023 – 2025), Intern (2021 – 2023)",
-    period: "2021 – 2025",
-    bullets: [
-      "Designed Python applications that automated engineering workflows, reducing manual errors and accelerating selected processes by approximately 7x.",
-      "Led the backend development of internal applications using Python, Django REST Framework, PostgreSQL and Docker, covering API, business logic, testing and deployment.",
-      "Designed modular software components, hardware integration layers and data-processing algorithms, and built a real-time sensor monitoring application showcased at the ABB International Technology Forum.",
-      "Owned the technical development and validation of an R&D gateway solution, from initial research and prototyping through implementation and testing.",
-      "Progressed from R&D Intern to IT Systems Engineer and was recognized as Employee of the Month during the internship.",
-    ],
-    tags: ["Python", "Django REST", "PostgreSQL", "Docker"],
+    value: "2 products",
+    label:
+      "Taken to production as architect and lead: the commercial Water Monitoring System and the pro bono A Paulo app.",
+  },
+  {
+    value: "863 to 5 queries",
+    label:
+      "N+1 queries removed from a list in the A Paulo app. In a local benchmark it went from 20.3 s to 0.37 s.",
+    href: "/projects/a-paulo-app#results",
+    linkLabel: "How it was measured",
   },
 ];
 
 export const projects = [
   {
-    id: "water-monitoring",
-    icon: "droplets",
-    title: "Water Monitoring System",
-    role: "Product & technical lead",
-    description:
-      "Commercial water infrastructure monitoring platform. I led product and technical development: client collaboration, requirements, backlog and deployment.",
-    highlights: [
-      "Telemetry and alarm processing with idempotency, deduplication, time-based partitioning, aggregation and delayed-data handling.",
-      "Multi-tenancy, RBAC, audit trails and secure session management.",
-      "Architecture documented with ADRs, protected by architecture and integration tests and CI.",
-    ],
-    technologies: ["Python", "FastAPI", "PostgreSQL", "React", "TypeScript"],
-    note: "Commercial project – details limited.",
-  },
-  {
-    id: "fund-tracker",
-    icon: "trending-up",
-    image: "/images/FundTracker.png",
-    imageBg: "#F6F1E6",
     title: "Fund Tracker",
-    role: "Architect & developer",
-    description:
-      "Full-stack investment portfolio platform that I have used for personal portfolio management for over a year.",
-    highlights: [
-      "Layered modular monolith using Ports and Adapters, Repository and Unit of Work patterns, enforced by automated architecture tests.",
-      "CI, automated testing, strict static analysis, secure authentication and reliable database migrations.",
+    role: "Architect and developer",
+    summary:
+      "An investment tracker that derives positions, cash and returns from a ledger of operations. I have used it for my own portfolio for over a year.",
+    points: [
+      "Layered modular monolith with Ports and Adapters, Repository and Unit of Work.",
+      "Module boundaries are enforced by tests that read the code, so a forbidden import fails CI.",
+      "Returns are measured as TWR and XIRR and compared with S&P 500, Nasdaq-100 and WIG20.",
     ],
-    technologies: ["Python", "FastAPI", "PostgreSQL", "React", "TypeScript"],
-    githubUrl: "https://github.com/LukaszPiasecki13/found-tracker",
+    stack: ["Python", "FastAPI", "PostgreSQL", "SQLAlchemy", "React", "TypeScript"],
+    caseStudy: "/projects/fund-tracker",
+    code: "https://github.com/LukaszPiasecki13/found-tracker",
+    image: {
+      name: "fund-tracker-compare",
+      width: 1440,
+      height: 536,
+      alt: "Fund Tracker chart comparing the relative return of three demo portfolios over one year",
+      caption: "Relative return of three demo portfolios. The interface is in Polish.",
+    },
   },
   {
-    id: "a-paulo",
-    icon: "heart-handshake",
-    title: "Project a Paulo App",
-    role: "Solution Architect, Lead Product Owner & Business Analyst",
-    description:
-      "Pro bono platform for a volunteer organization supporting elderly people. I led product and technical direction, working directly with the client on requirements, priorities and the backlog.",
-    highlights: [
-      "Modular full-stack solution with clear component boundaries, REST APIs, data model and authorization.",
-      "Delivered to production, documenting architectural decisions and resolving technical and product trade-offs.",
+    title: "AI engineering toolkit",
+    role: "Author",
+    summary:
+      "A Claude Code plugin with the agents, skills, coding standards and safety hooks I use across my projects.",
+    points: [
+      "An SDLC pipeline that stops for human approval after the context and after the plan.",
+      "Hooks block common destructive commands and reads of credential files before they run.",
+      "Mechanical work runs as tested Python scripts, so the model reads a short report instead of raw logs.",
     ],
-    technologies: ["Python", "FastAPI", "SQLAlchemy", "PostgreSQL", "React", "TypeScript"],
-    githubUrl: "https://github.com/Sikor1337/A-PAULO",
-    internalUrl: "/projectapaulo",
-    internalLabel: "About the initiative",
+    stack: ["Python", "Claude Code", "AI agents", "GitHub Actions"],
+    caseStudy: "/projects/ai-toolkit",
+    code: "https://github.com/LukaszPiasecki13/ai-tools",
   },
   {
-    id: "debug-reporting",
-    icon: "terminal",
-    image: "/images/abb.png",
-    imageBg: "#FFFFFF",
-    title: "Debug Reporting App - internal",
-    role: "Backend developer at ABB R&D",
-    description:
-      "Internal application for debug reporting and data analysis. I was responsible for developing back-end modules based on Django REST.",
-    highlights: [
-      "JWT-based authentication, versioned API endpoints, Swagger documentation (drf-yasg) and integration with external REST APIs.",
-      "Advanced data analysis using phenomenon modeling, precise error handling and asynchronous data retrieval.",
+    title: "Water Monitoring System",
+    role: "Product and technical lead",
+    summary:
+      "A commercial platform for monitoring water infrastructure. I led it from client requirements and backlog to architecture and deployment.",
+    points: [
+      "Telemetry and alarm processing with idempotency, deduplication, time-based partitioning, aggregation and late-arriving data.",
+      "Multi-tenancy, role-based access, audit trails and secure session management.",
+      "Decisions recorded as ADRs and protected by architecture tests, integration tests and CI.",
     ],
-    technologies: ["Django REST", "Pandas", "NumPy", "PostgreSQL"],
-    popup: "debug-reporting",
-    note: "Internal project – no public demo or code.",
+    stack: ["Python", "FastAPI", "PostgreSQL", "React", "TypeScript"],
+    note: "Commercial project, so the code is private.",
+  },
+  {
+    title: "A Paulo app",
+    role: "Solution architect, product owner and business analyst",
+    summary:
+      "A pro bono platform for a volunteer organisation that supports elderly people. I worked directly with the client and led it to production.",
+    points: [
+      "I owned requirements, priorities and the backlog, and designed the architecture.",
+      "I removed N+1 queries: one list went from 863 database queries to 5.",
+      "Built in a small team, with audited data changes and access rights managed through groups.",
+    ],
+    stack: ["Python", "FastAPI", "PostgreSQL", "React", "TypeScript"],
+    caseStudy: "/projects/a-paulo-app",
+    code: "https://github.com/Sikor1337/A-PAULO",
+  },
+  {
+    title: "Debug Reporting App",
+    role: "Backend developer, ABB R&D",
+    summary:
+      "An internal platform that the QA department uses to analyse smart sensor data and find links between reported cases and possible defects.",
+    points: [
+      "Versioned Django REST API with JWT authentication, split into modular apps.",
+      "Detection of known fault patterns in sensor data with Pandas and NumPy.",
+      "Clients for ABB cloud APIs, and reports with charts exported to HTML or Excel.",
+    ],
+    stack: ["Django REST", "PostgreSQL", "Redis", "Pandas", "Docker"],
+    note: "Internal ABB project, so the code and screenshots are not public.",
   },
 ];
 
-// Core stack shown prominently; everything else is "also worked with".
-export const primarySkills = [
-  "Python",
-  "JavaScript",
-  "SQL",
-  "FastAPI",
-  "Django REST",
-  "PostgreSQL",
-  "SQLAlchemy",
-  "React",
-  "TypeScript",
-  "Angular",
-  "Docker",
-  "CI/CD",
-  "Pytest",
-  "AI Agents & MCP",
+export const experience = [
+  {
+    company: "Deloitte",
+    period: "2025 to present",
+    roles: ["Software Engineer, technical ownership"],
+    points: [
+      "Designed the backend and testing architecture of the Green Data Point application: component boundaries, responsibilities and design patterns.",
+      "Served as Technical Owner of the CO₂ module, leading architectural decisions, development planning and code reviews, and streamlining the team's Scrum ceremonies.",
+      "Built features in Python, FastAPI, Angular and SQL, from business logic and REST APIs to automated tests, CI/CD and deployment.",
+      "Designed GenAI solutions and AI agents that automate requirements analysis, implementation, test generation and code review, using agent orchestration, MCP, RAG and SDLC tool integrations.",
+      "Temporarily took over project management: priorities, team coordination and representing the technical team in client discussions.",
+    ],
+  },
+  {
+    company: "ABB R&D",
+    period: "2021 to 2025",
+    roles: ["IT Systems Engineer, 2023 to 2025", "R&D Intern, 2021 to 2023"],
+    points: [
+      "Automated engineering workflows in Python, which cut manual errors and made selected processes about 7 times faster.",
+      "Led backend development of internal applications in Django REST Framework, PostgreSQL and Docker, covering API, business logic, testing and deployment.",
+      "Built a real-time sensor monitoring application that was showcased at the ABB International Technology Forum.",
+      "Owned the development and validation of an R&D gateway solution, from research and prototype to implementation and testing.",
+      "Named Employee of the Month during the internship, then hired as an engineer.",
+    ],
+  },
 ];
 
-export const skillGroups = [
-  { title: "Languages", items: ["C++", "C#"] },
-  { title: "Data stores", items: ["MySQL", "Redis"] },
-  { title: "Cloud & DevOps", items: ["GCP", "Azure", "Terraform", "Git", "Linux", "Bash"] },
-  { title: "Data", items: ["Pandas", "NumPy", "SciPy", "Jupyter"] },
-  { title: "AI", items: ["RAG", "Prompt Engineering", "AI-Assisted SDLC"] },
-  { title: "Testing", items: ["Playwright", "Selenium", "Appium"] },
-  { title: "Management", items: ["Agile", "Scrum", "Technical Ownership", "Business Analysis"] },
+export const skills = [
+  {
+    area: "Backend",
+    items: "Python, FastAPI, Django REST Framework, SQLAlchemy, REST API design",
+    usedIn:
+      "FastAPI at Deloitte, in Fund Tracker and the A Paulo app. Django REST at ABB R&D.",
+  },
+  {
+    area: "Data",
+    items: "PostgreSQL, SQL, Redis, Pandas, NumPy",
+    usedIn: "PostgreSQL at ABB R&D and in my own products. Redis and Pandas at ABB R&D.",
+  },
+  {
+    area: "Frontend",
+    items: "TypeScript, JavaScript, React, Angular",
+    usedIn: "Angular at Deloitte. React and TypeScript in Fund Tracker and the A Paulo app.",
+  },
+  {
+    area: "AI engineering",
+    items: "Agent orchestration, MCP, RAG, prompt engineering, AI-assisted SDLC",
+    usedIn: "Agents, MCP and RAG at Deloitte. Agent workflows and hooks in my AI toolkit.",
+  },
+  {
+    area: "Quality",
+    items: "Pytest, Playwright, strict typing, architecture tests, code review",
+    usedIn: "Testing and code review at Deloitte. Everything listed here in Fund Tracker.",
+  },
+  {
+    area: "Delivery",
+    items: "Docker, CI/CD, GitHub Actions, Azure DevOps, Git, Linux",
+    usedIn:
+      "CI/CD at Deloitte. Docker and Azure DevOps at ABB R&D. GitHub Actions in my own projects.",
+  },
+  {
+    area: "Ownership",
+    items: "Requirements, backlog, architecture decision records, Scrum",
+    usedIn: "Deloitte, Water Monitoring System and the A Paulo app.",
+  },
 ];
+
+export const alsoWorkedWith =
+  "C++, C#, MySQL, SciPy, Jupyter, GCP, Azure, Terraform, Bash, Selenium, Appium";
 
 export const education = [
   {
-    school: "AGH Cracow",
-    degree: "Master of Electronics and Telecommunication",
-    period: "2023 – 2024",
+    title: "Electronics and Telecommunications, Master's degree",
+    issuer: "AGH University of Krakow",
+    date: "2023 to 2024",
   },
-  { school: "AGH Cracow", degree: "Bachelor of Electronics", period: "2019 – 2023" },
+  {
+    title: "Electronics, Bachelor's degree",
+    issuer: "AGH University of Krakow",
+    date: "2019 to 2023",
+  },
 ];
 
 export const certificates = [
   {
-    title: "Introduction to Software Architecture",
-    issuer: "Sages",
-    date: "2025",
-    link: null,
-    image: null,
-  },
-  {
-    title: "ISTQB® Certified Tester Foundation Level",
+    title: "ISTQB Certified Tester, Foundation Level",
     issuer: "SJSI",
     date: "May 2024",
     link: "/pdfs/CTFL4-2024-22325-SJSI_EN_Lukasz_Piasecki.pdf",
-    image: "/images/istqb.jpg",
   },
   {
-    title: "AgilePM Agile Project Management",
+    title: "AgilePM, Agile Project Management",
     issuer: "APMG International",
-    date: "Nov. 2023",
+    date: "November 2023",
     link: "https://www.credly.com/badges/91c2c41b-dd4d-4623-83c0-e0b82b67c198/public_url",
-    image: "/images/agile.png",
   },
   {
-    title: "PRINCE2® Foundation",
+    title: "PRINCE2 Foundation, 6th edition",
     issuer: "PeopleCert",
-    date: "Nov. 2023",
+    date: "November 2023, valid until November 2026",
     link: "/pdfs/Prince_2_PM_Certyfikat.pdf",
-    image: "/images/PRINCE2-Project-Management-PRINCE2-7-Foundation.png",
   },
+];
+
+export const courses = [
+  { title: "Introduction to Software Architecture", issuer: "Sages", date: "2025" },
   {
-    title: "Big Data processing using Apache Spark",
+    title: "Big Data processing with Apache Spark",
     issuer: "Bottega IT Minds",
-    date: "Sep. 2023",
+    date: "September 2023",
     link: "/pdfs/Big_data_certyfikat_Lukasz_Piasecki.pdf",
-    image: "/images/illu_apache_spark-28.png",
   },
 ];
 
 export const navItems = [
-  { label: "Home", id: "home" },
-  { label: "About", id: "about" },
-  { label: "Experience", id: "experience" },
-  { label: "Projects", id: "projects" },
-  { label: "Skills", id: "skills", smallOnly: true },
-  { label: "Certificates", id: "certificates" },
-  { label: "Contact", id: "contact" },
+  { label: "Experience", href: "/#experience" },
+  { label: "Projects", href: "/#projects" },
+  { label: "Skills", href: "/#skills" },
+  { label: "Education", href: "/#education" },
+  { label: "Contact", href: "/#contact" },
 ];
