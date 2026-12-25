@@ -1,16 +1,25 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { navItems, profile } from "../data/profile.js";
 
 export default function Header() {
   const [open, setOpen] = useState(false);
+  const buttonRef = useRef(null);
+
+  const closeOnEscape = (event) => {
+    if (event.key === "Escape" && open) {
+      setOpen(false);
+      buttonRef.current.focus();
+    }
+  };
 
   return (
-    <header className="site-header">
+    <header className="site-header" onKeyDown={closeOnEscape}>
       <div className="wrap">
         <a className="site-name" href="/">
           {profile.name}
         </a>
         <button
+          ref={buttonRef}
           type="button"
           className="menu-button"
           aria-expanded={open}

@@ -33,8 +33,11 @@ export const caseStudies = [
       title: "How a request moves through the backend",
       steps: [
         { name: "API", detail: "Validates input. Never touches repositories." },
-        { name: "Services", detail: "Own the transaction and the commit." },
-        { name: "Domain", detail: "Pure rules for the ledger and valuation. Standard library only." },
+        {
+          name: "Services",
+          detail:
+            "Own the transaction. They call the domain layer: pure ledger and valuation rules without a database.",
+        },
         { name: "Repositories", detail: "The only place that builds queries." },
         { name: "Infrastructure", detail: "PostgreSQL, market data, broker file parsers." },
       ],
@@ -46,14 +49,14 @@ export const caseStudies = [
         cost: "Rebuild logic, and a state in which part of the history is still being recalculated.",
       },
       {
-        title: "A request never waits for the market data provider",
-        why: "Opening the app used to call Yahoo Finance once per asset. Requests now read only the database, while background jobs fetch prices and exchange rates in batches.",
-        cost: "The first view after a new import can show a return as pending for a few seconds.",
+        title: "Opening a portfolio does not wait for market data",
+        why: "Opening the app used to call Yahoo Finance once per asset. Portfolio and position views now read stored data, while background jobs fetch prices and exchange rates in batches.",
+        cost: "After a new import a return can show as pending for a few seconds, and the first chart of a new asset may still fetch missing history.",
       },
       {
         title: "Money is Decimal, charts are float",
-        why: "Amounts, prices and quantities stay Decimal from the database to the API. Float is allowed only in chart vectors and in XIRR, after the money calculations are done.",
-        cost: "Two numeric paths with an explicit border between them.",
+        why: "Amounts, prices and quantities stay Decimal from the database to the API. Float is allowed only in statistics, such as chart vectors, benchmark figures and XIRR.",
+        cost: "Two numeric paths with an explicit boundary between them.",
       },
       {
         title: "Architecture rules are executable",
@@ -62,10 +65,10 @@ export const caseStudies = [
       },
     ],
     quality: [
-      "More than 1,300 backend test functions, run in CI on PostgreSQL 16.",
-      "Ruff, mypy in strict mode and a check that database models match the migrations.",
-      "Playwright end-to-end tests for the main user journeys.",
-      "Secret scanning and dependency audits for both backend and frontend.",
+      "More than 1,300 backend test functions in CI, about 130 of them against PostgreSQL 16.",
+      "CI gates with Ruff, mypy in strict mode and a check that database models match the migrations.",
+      "A Playwright end-to-end suite for the main user journeys, run outside CI.",
+      "Secret scanning, plus dependency audits that report without blocking a merge.",
       "34 architecture and business decision records in the repository.",
     ],
     closing: {
@@ -81,9 +84,10 @@ export const caseStudies = [
     metaDescription:
       "Case study: a tested Claude Code plugin with 24 skills, 4 agents, safety hooks and an SDLC pipeline with human approval gates.",
     facts: [
-      { label: "Role", value: "Author" },
+      { label: "Role", value: "Owner and maintainer" },
       { label: "Status", value: "Used in my own projects, developed since May 2026" },
       { label: "Contents", value: "24 skills, 4 agents, 8 rule sets, 4 hooks" },
+      { label: "Licence", value: "Public to read, not open source" },
     ],
     links: [{ label: "Code on GitHub", href: "https://github.com/LukaszPiasecki13/ai-tools" }],
     problem: [
@@ -97,14 +101,14 @@ export const caseStudies = [
         { name: "Approval", detail: "I confirm the scope.", gate: true },
         { name: "Plan", detail: "Written, linted by a script and reviewed." },
         { name: "Approval", detail: "I accept the plan or send it back.", gate: true },
-        { name: "Implementation", detail: "Tests first, then code, review and end-to-end checks." },
+        { name: "Build", detail: "Tests first, then code, review and end-to-end checks." },
       ],
     },
     decisions: [
       {
         title: "Limits are enforced by hooks, not by prompts",
-        why: "An instruction file is only context for the model. Scripts that run before each tool call block force pushes, hard resets, recursive deletes and reads of credential files.",
-        cost: "Every pattern needs a test that it blocks and a test that it allows. A guard with false alarms gets switched off.",
+        why: "An instruction file is only context for the model. Scripts that run before each tool call block common destructive commands, such as force pushes, hard resets and recursive deletes of root or home, and reads of credential files.",
+        cost: "The hooks are best effort, so unusual syntax can get past them. Every pattern also needs a test that it blocks and a test that it allows, because a guard with false alarms gets switched off.",
       },
       {
         title: "Mechanical work belongs in scripts",
@@ -118,13 +122,13 @@ export const caseStudies = [
       },
     ],
     quality: [
-      "About 300 test functions covering hooks, scripts and pipeline scenarios.",
+      "More than 300 test functions covering hooks, scripts and pipeline scenarios.",
       "CI validates the plugin manifest and checks that the generated files are current.",
       "Six decision records, including the options that were rejected.",
     ],
     closing: {
-      title: "Licence",
-      text: "The repository is public so that the work can be read. It is not released as open source.",
+      title: "How it was written",
+      text: "Most of the code was written by AI agents. I set the rules, the limits and the tests, and CI checks every push.",
     },
   },
   {
@@ -136,7 +140,11 @@ export const caseStudies = [
       "Case study: a pro bono volunteer management platform in FastAPI and React, with atomic audit entries and a list endpoint cut from 863 queries to 5.",
     facts: [
       { label: "Role", value: "Solution architect, lead product owner and business analyst" },
-      { label: "Team", value: "Built in a small team" },
+      {
+        label: "My part",
+        value:
+          "Requirements, architecture, the database layer, much of the frontend, query optimisation",
+      },
       {
         label: "Stack",
         value: "Python, FastAPI, SQLAlchemy, PostgreSQL, React, TypeScript",
@@ -150,6 +158,8 @@ export const caseStudies = [
       "Coordinators match volunteers with the people they visit, run recruitment and keep records about people who need help. That data is sensitive, and many volunteers join and leave.",
       "I worked with the organisation on requirements and priorities, kept the backlog, designed the architecture and resolved product and technical trade-offs up to the production release.",
     ],
+    decisionsNote:
+      "The app was built in a small team. A teammate implemented the audit, permission and recruitment modules described here, and I wrote the decision records.",
     decisions: [
       {
         title: "A change and its audit entry are one transaction",
@@ -170,54 +180,18 @@ export const caseStudies = [
     results: {
       title: "Removing repeated queries",
       intro:
-        "Two lists ran extra queries for every row. I replaced them with batch queries and added tests that fail when the number of queries grows with the data.",
+        "Two lists had an N+1 problem: they ran extra queries for every row. I replaced those with batch queries and added tests that fail when the number of queries grows with the data. The beneficiary screen then moved to a new paginated endpoint, which returns 50 rows in 0.25 s with 5 queries.",
       columns: ["List", "Before", "After", "Queries"],
       rows: [
         ["Beneficiaries, 1,000 rows", "20.3 s", "0.37 s", "863 to 5"],
         ["Volunteers, 200 rows", "24.7 s", "0.39 s", "1,039 to 9"],
       ],
-      note: "Median of five local runs against a remote PostgreSQL database with 1,510 beneficiaries and 610 volunteers. These are not production measurements.",
+      note: "Median of five local runs against a remote PostgreSQL database with 1,510 beneficiaries and 610 volunteers. Each query took about 20 ms, so most of the gain comes from fewer round trips. These are not production measurements.",
     },
     quality: [
       "About 370 backend test functions, plus Vitest tests in the frontend.",
       "Query count tests for the list endpoints.",
       "14 architecture and business decision records in the repository.",
     ],
-  },
-  {
-    slug: "debug-reporting",
-    title: "Debug Reporting App",
-    summary:
-      "An internal ABB platform for analysing smart sensor data and reporting on possible defects.",
-    metaDescription:
-      "Case study: backend of an internal ABB R&D platform for smart sensor analysis, built with Django REST Framework, PostgreSQL, Redis, Pandas and NumPy.",
-    facts: [
-      { label: "Role", value: "Backend developer, ABB R&D" },
-      { label: "Users", value: "QA department" },
-      {
-        label: "Stack",
-        value: "Django REST, PostgreSQL, Redis, Pandas, NumPy, Docker, Azure DevOps",
-      },
-    ],
-    links: [],
-    problem: [
-      "Quality engineers needed to see whether separate sensor cases pointed to the same defect. Measurements, device details and reports had to come together in one place.",
-      "I was responsible for the backend modules. The frontend was built in Angular.",
-    ],
-    built: [
-      "Detection and classification of known patterns in sensor data, with Pandas and NumPy.",
-      "Drivers for ABB cloud APIs with token authentication, data transformation and error mapping.",
-      "Reports for a chosen date range with measurements, charts and detected phenomena, exported to HTML or Excel.",
-      "A versioned REST API split into modular Django apps, with JWT authentication and Swagger documentation.",
-      "Central error handling, so the frontend always receives the same response structure.",
-    ],
-    quality: [
-      "Unit and integration tests for backend endpoints.",
-      "Docker images, Azure DevOps pipelines, and production deployment with Gunicorn behind Nginx.",
-    ],
-    closing: {
-      title: "Confidentiality",
-      text: "This is an internal ABB project, so the code and screenshots are not public.",
-    },
   },
 ];

@@ -24,15 +24,16 @@ function Hero() {
           </h1>
           <p className="hero-lead">{profile.lead}</p>
           <div className="actions">
-            <a className="button button-light" href="#projects">
-              See projects
-            </a>
-            <a className="button button-outline" href={profile.cvUrl}>
+            <a className="button button-light" href={profile.cvUrl}>
               Download CV (PDF)
             </a>
-            <a className="text-link" href="#contact">
+            <a className="button button-outline" href="#contact">
               Contact me
             </a>
+            <span className="text-links">
+              <a href={profile.linkedin}>LinkedIn</a>
+              <a href={profile.github}>GitHub</a>
+            </span>
           </div>
         </div>
         <img
@@ -64,7 +65,7 @@ function Results() {
           <li key={value}>
             <p className="result-value">{value}</p>
             <p>{label}</p>
-            <a href={href}>{linkLabel}</a>
+            {href && <a href={href}>{linkLabel}</a>}
           </li>
         ))}
       </ul>
@@ -153,6 +154,12 @@ export default function Home() {
       <Hero />
       <Results />
 
+      <Section id="experience" title="Experience">
+        {experience.map((job) => (
+          <Job key={job.company} job={job} />
+        ))}
+      </Section>
+
       <Section
         id="projects"
         title="Projects"
@@ -163,12 +170,6 @@ export default function Home() {
             <Project key={project.title} project={project} />
           ))}
         </div>
-      </Section>
-
-      <Section id="experience" title="Experience">
-        {experience.map((job) => (
-          <Job key={job.company} job={job} />
-        ))}
       </Section>
 
       <Section id="skills" title="Skills" intro="With the places where I used them.">

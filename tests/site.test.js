@@ -24,13 +24,16 @@ const matches = (html, pattern) => [...html.matchAll(pattern)].map(([, value]) =
 const indexed = htmlFiles.filter((file) => pathOf(file) !== "/404");
 
 test("every page has content, one h1 and its own metadata", () => {
-  assert.ok(htmlFiles.length >= 7);
+  assert.ok(htmlFiles.length >= 6);
   const titles = new Set();
   for (const file of htmlFiles) {
     const html = read(file);
     const path = pathOf(file);
     assert.equal(matches(html, /(<h1)[\s>]/g).length, 1, `${path}: h1`);
     assert.doesNotMatch(html, /<!--\/?page-/, `${path}: unfilled placeholder`);
+    const [main] = matches(html, /<main[^>]*>(.*?)<\/main>/gs);
+    const text = main.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+    assert.ok(text.length > (path === "/404" ? 50 : 700), `${path}: main content is missing`);
     titles.add(matches(html, /<title>(.*?)<\/title>/g)[0]);
   }
   assert.equal(titles.size, htmlFiles.length, "titles must be unique");
@@ -43,6 +46,8 @@ test("indexed pages have a canonical URL, a usable description and a preview ima
     assert.deepEqual(matches(html, /rel="canonical" href="(.*?)"/g), [siteUrl + path]);
     const [description] = matches(html, /name="description" content="(.*?)"/g);
     assert.ok(description.length >= 70 && description.length <= 170, `${path}: description`);
+    const [ogTitle] = matches(html, /property="og:title" content="(.*?)"/g);
+    assert.ok(ogTitle.length > 10, `${path}: og:title`);
     const [image] = matches(html, /property="og:image" content="(.*?)"/g);
     assert.ok(existsSync(fileOf(image.replace(siteUrl, ""))), `${path}: og:image`);
     assert.ok(read(join(dist, "sitemap.xml")).includes(`<loc>${siteUrl}${path}</loc>`));
@@ -69,6 +74,31 @@ test("internal links, anchors and images point to something that exists", () => 
       }
     }
   }
+});
+
+test("ids are unique, controls have labels and images have alt text", () => {
+  for (const file of htmlFiles) {
+    const html = read(file);
+    const path = pathOf(file);
+    const ids = matches(html, /\sid="([^"]*)"/g);
+    assert.deepEqual(
+      ids.filter((id, index) => ids.indexOf(id) !== index),
+      [],
+      `${path}: duplicate id`,
+    );
+    for (const target of matches(html, /<label[^>]*\sfor="([^"]*)"/g)) {
+      const control = new RegExp(`<(?:input|textarea)[^>]*\\sid="${target}"`);
+      assert.match(html, control, `${path}: label for ${target} has no control`);
+    }
+    for (const [, attributes] of html.matchAll(/<img([^>]*)>/g)) {
+      assert.match(attributes, /\salt="[^"]{5,}"/, `${path}: image without alt text`);
+    }
+  }
+});
+
+test("hosting config keeps real 404 pages", () => {
+  const config = JSON.parse(read(resolve(dist, "../vercel.json")));
+  assert.equal(config.rewrites, undefined, "a catch-all rewrite would hide 404.html");
 });
 
 test("structured data on the home page is valid JSON about a person", () => {

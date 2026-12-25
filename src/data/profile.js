@@ -6,8 +6,8 @@ export const siteUrl = "https://lukasz-portfolio.vercel.app";
 export const profile = {
   name: "Łukasz Piasecki",
   jobTitle: "Software Engineer",
-  headline: "Software engineer for Python backends, from architecture to production",
-  lead: "At Deloitte I designed the backend and testing architecture of the Green Data Point application and served as Technical Owner of its CO₂ module. Before that I spent four years in ABB R&D. I also build the workflows and guardrails that make AI coding agents reliable enough for real projects.",
+  headline: "Python backend engineer, from architecture to production",
+  lead: "I work at Deloitte, where I designed the backend and testing architecture of the Green Data Point application and served as Technical Owner of its CO₂ module. Before that I went from intern to engineer in ABB R&D. I also build workflows and guardrails for AI coding agents and use them in my own projects.",
   email: "lukasz.piasecki.dev@gmail.com",
   github: "https://github.com/LukaszPiasecki13",
   linkedin: "https://www.linkedin.com/in/lukasz-piasecki-894768208/",
@@ -16,33 +16,29 @@ export const profile = {
 };
 
 export const quickFacts = [
-  { label: "Now", value: "Deloitte, Software Engineer and Technical Owner" },
+  { label: "Now", value: "Deloitte, Software Engineer" },
   { label: "Before", value: "ABB R&D, IT Systems Engineer" },
   { label: "Core stack", value: "Python, FastAPI, Django REST, PostgreSQL, React, Angular" },
   { label: "Based in", value: "Poland and the Netherlands" },
   { label: "Status", value: "Open to new opportunities" },
 ];
 
-// Every number links to the place where it is explained.
 export const results = [
   {
-    value: "20.3 s to 0.37 s",
+    value: "5+ years",
     label:
-      "Response time of a list endpoint in the A Paulo app after I replaced 863 database queries with 5.",
-    href: "/projects/a-paulo-app#results",
-    linkLabel: "How it was measured",
+      "Building backend and full-stack systems at ABB R&D and Deloitte, including two years as an R&D intern.",
   },
   {
     value: "About 7x faster",
     label: "Selected engineering processes at ABB R&D after I automated them in Python.",
-    href: "/#experience",
-    linkLabel: "Experience at ABB",
   },
   {
-    value: "1,300+ tests",
-    label: "Cover the Fund Tracker backend and run in CI on a real PostgreSQL database.",
-    href: "/projects/fund-tracker#quality",
-    linkLabel: "Quality gates",
+    value: "863 to 5 queries",
+    label:
+      "N+1 queries removed from a list in the A Paulo app. In a local benchmark it went from 20.3 s to 0.37 s.",
+    href: "/projects/a-paulo-app#results",
+    linkLabel: "How it was measured",
   },
 ];
 
@@ -75,7 +71,7 @@ export const projects = [
       "A Claude Code plugin with the agents, skills, coding standards and safety hooks I use across my projects.",
     points: [
       "An SDLC pipeline that stops for human approval after the context and after the plan.",
-      "Hooks block destructive commands and reads of credential files, whatever the model decides.",
+      "Hooks block common destructive commands and reads of credential files before they run.",
       "Mechanical work runs as tested Python scripts, so the model reads a short report instead of raw logs.",
     ],
     stack: ["Python", "Claude Code", "AI agents", "GitHub Actions"],
@@ -88,7 +84,7 @@ export const projects = [
     summary:
       "A commercial platform for monitoring water infrastructure. I led it from client requirements and backlog to architecture and deployment.",
     points: [
-      "Telemetry and alarm processing with idempotency, deduplication, time-based partitioning, aggregation and late data.",
+      "Telemetry and alarm processing with idempotency, deduplication, time-based partitioning, aggregation and late-arriving data.",
       "Multi-tenancy, role-based access, audit trails and secure session management.",
       "Decisions recorded as ADRs and protected by architecture tests, integration tests and CI.",
     ],
@@ -101,9 +97,9 @@ export const projects = [
     summary:
       "A pro bono platform for a volunteer organisation that supports elderly people. I worked directly with the client and led it to production.",
     points: [
-      "A data change and its audit entry are saved in one transaction.",
-      "Administrators change access rights through groups, without a deployment.",
-      "Batch queries cut one list endpoint from 863 database queries to 5.",
+      "I owned requirements, priorities and the backlog, and designed the architecture.",
+      "I removed N+1 queries: one list went from 863 database queries to 5.",
+      "Built in a small team, with audited data changes and access rights managed through groups.",
     ],
     stack: ["Python", "FastAPI", "PostgreSQL", "React", "TypeScript"],
     caseStudy: "/projects/a-paulo-app",
@@ -115,11 +111,12 @@ export const projects = [
     summary:
       "An internal platform that the QA department uses to analyse smart sensor data and find links between reported cases and possible defects.",
     points: [
-      "Versioned Django REST API with JWT authentication and Swagger documentation.",
-      "Phenomenon detection in sensor data with Pandas and NumPy.",
+      "Versioned Django REST API with JWT authentication, split into modular apps.",
+      "Detection of known fault patterns in sensor data with Pandas and NumPy.",
+      "Clients for ABB cloud APIs, and reports with charts exported to HTML or Excel.",
     ],
     stack: ["Django REST", "PostgreSQL", "Redis", "Pandas", "Docker"],
-    caseStudy: "/projects/debug-reporting",
+    note: "Internal ABB project, so the code and screenshots are not public.",
   },
 ];
 
@@ -133,7 +130,7 @@ export const experience = [
       "Served as Technical Owner of the CO₂ module, leading architectural decisions, development planning and code reviews, and streamlining the team's Scrum ceremonies.",
       "Built features in Python, FastAPI, Angular and SQL, from business logic and REST APIs to automated tests, CI/CD and deployment.",
       "Designed GenAI solutions and AI agents that automate requirements analysis, implementation, test generation and code review, using agent orchestration, MCP, RAG and SDLC tool integrations.",
-      "Took over project management for a time: priorities, team coordination and representing the technical team in client discussions.",
+      "Temporarily took over project management: priorities, team coordination and representing the technical team in client discussions.",
     ],
   },
   {
@@ -154,37 +151,39 @@ export const skills = [
   {
     area: "Backend",
     items: "Python, FastAPI, Django REST Framework, SQLAlchemy, REST API design",
-    usedIn: "Deloitte, ABB R&D, Fund Tracker, A Paulo app",
+    usedIn:
+      "FastAPI at Deloitte, in Fund Tracker and the A Paulo app. Django REST at ABB R&D.",
   },
   {
     area: "Data",
     items: "PostgreSQL, SQL, Redis, Pandas, NumPy",
-    usedIn: "ABB R&D, Fund Tracker, Water Monitoring System",
+    usedIn: "PostgreSQL at ABB R&D and in my own products. Redis and Pandas at ABB R&D.",
   },
   {
     area: "Frontend",
     items: "TypeScript, JavaScript, React, Angular",
-    usedIn: "Deloitte, Fund Tracker, A Paulo app",
+    usedIn: "Angular at Deloitte. React and TypeScript in Fund Tracker and the A Paulo app.",
   },
   {
     area: "AI engineering",
     items: "Agent orchestration, MCP, RAG, prompt engineering, AI-assisted SDLC",
-    usedIn: "Deloitte, AI engineering toolkit",
+    usedIn: "Agents, MCP and RAG at Deloitte. Agent workflows and hooks in my AI toolkit.",
   },
   {
     area: "Quality",
     items: "Pytest, Playwright, strict typing, architecture tests, code review",
-    usedIn: "Deloitte, Fund Tracker, A Paulo app",
+    usedIn: "Testing and code review at Deloitte. Everything listed here in Fund Tracker.",
   },
   {
     area: "Delivery",
     items: "Docker, CI/CD, GitHub Actions, Azure DevOps, Git, Linux",
-    usedIn: "Deloitte, ABB R&D, Fund Tracker",
+    usedIn:
+      "CI/CD at Deloitte. Docker and Azure DevOps at ABB R&D. GitHub Actions in my own projects.",
   },
   {
     area: "Ownership",
     items: "Requirements, backlog, architecture decision records, Scrum",
-    usedIn: "Deloitte, Water Monitoring System, A Paulo app",
+    usedIn: "Deloitte, Water Monitoring System and the A Paulo app.",
   },
 ];
 
@@ -220,7 +219,7 @@ export const certificates = [
   {
     title: "PRINCE2 Foundation, 6th edition",
     issuer: "PeopleCert",
-    date: "November 2023 to November 2026",
+    date: "November 2023, valid until November 2026",
     link: "/pdfs/Prince_2_PM_Certyfikat.pdf",
   },
 ];
@@ -236,8 +235,8 @@ export const courses = [
 ];
 
 export const navItems = [
-  { label: "Projects", href: "/#projects" },
   { label: "Experience", href: "/#experience" },
+  { label: "Projects", href: "/#projects" },
   { label: "Skills", href: "/#skills" },
   { label: "Education", href: "/#education" },
   { label: "Contact", href: "/#contact" },

@@ -34,6 +34,10 @@ for the mobile menu, the contact form and analytics.
 | CV | replace the file in `public/pdfs/` and check `profile.cvUrl` |
 | Link preview image, 1200 by 630 | `public/images/og.png` |
 | Colours and layout | [src/styles.css](src/styles.css) |
+| Security headers, caching, redirects | [vercel.json](vercel.json) |
 
 Keep `profile.js` in line with the CV PDF. The contact form uses EmailJS, and its field names are the
 variables of the EmailJS template.
+
+The Content Security Policy in `vercel.json` allows only the services the site uses now, so a new
+external script, font or API has to be added there too.

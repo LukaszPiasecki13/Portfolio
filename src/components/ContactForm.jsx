@@ -28,13 +28,18 @@ const validate = (values) =>
 export default function ContactForm() {
   const formRef = useRef(null);
   const [status, setStatus] = useState("loading"); // loading | idle | sending | sent | error
+  const outcomeRef = useRef(null);
   const [errors, setErrors] = useState({});
 
   // The prerendered form cannot send anything until React has taken over.
   useEffect(() => setStatus("idle"), []);
 
+  // Moving focus to the outcome makes screen readers announce it.
+  useEffect(() => outcomeRef.current?.focus(), [status]);
+
   const handleSubmit = async (event) => {
     event.preventDefault();
+    if (status === "sending") return;
     const form = formRef.current;
     const values = Object.fromEntries(new FormData(form));
     // Honeypot: people never see this field, bots usually fill it in.
@@ -64,7 +69,7 @@ export default function ContactForm() {
 
   if (status === "sent") {
     return (
-      <p className="form-status" role="status">
+      <p ref={outcomeRef} className="form-status" tabIndex={-1}>
         Thank you, your message has been sent. I will reply by email.
       </p>
     );
@@ -84,19 +89,19 @@ export default function ContactForm() {
         const Control = multiline ? "textarea" : "input";
         return (
           <div key={name} className={`field field-${name}`}>
-            <label htmlFor={`contact-${name}`}>{label}</label>
+            <label htmlFor={`contact-field-${name}`}>{label}</label>
             <Control
-              id={`contact-${name}`}
+              id={`contact-field-${name}`}
               name={name}
               type={multiline ? undefined : type}
               rows={multiline ? 5 : undefined}
               autoComplete={autoComplete}
               required
               aria-invalid={errors[name] ? true : undefined}
-              aria-describedby={errors[name] ? `contact-${name}-error` : undefined}
+              aria-describedby={errors[name] ? `contact-field-${name}-error` : undefined}
             />
             {errors[name] && (
-              <p id={`contact-${name}-error`} className="field-error">
+              <p id={`contact-field-${name}-error`} className="field-error">
                 {errors[name]}
               </p>
             )}
@@ -104,17 +109,21 @@ export default function ContactForm() {
         );
       })}
       {status === "error" && (
-        <p className="field-error" role="alert">
+        <p ref={outcomeRef} className="field-error" tabIndex={-1}>
           The message was not sent. Please try again or write to {profile.email}.
         </p>
       )}
       <button
         type="submit"
         className="button"
-        disabled={status === "loading" || status === "sending"}
+        disabled={status === "loading"}
+        aria-disabled={status === "sending" ? true : undefined}
       >
         {status === "sending" ? "Sending" : "Send message"}
       </button>
+      <noscript>
+        <p>The form needs JavaScript. Please write to {profile.email} instead.</p>
+      </noscript>
     </form>
   );
 }

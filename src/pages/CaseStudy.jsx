@@ -23,7 +23,7 @@ function ResultsTable({ results }) {
   return (
     <Section id="results" title={title}>
       <p className="large-text">{intro}</p>
-      <div className="table-scroll" tabIndex={0} role="region" aria-label={title}>
+      <div className="table-scroll">
         <table>
           <thead>
             <tr>
@@ -62,19 +62,17 @@ export default function CaseStudy({ study }) {
           </a>
           <h1 id="hero-title">{study.title}</h1>
           <p className="hero-lead">{study.summary}</p>
-          {study.links.length > 0 && (
-            <div className="actions">
-              {study.links.map(({ label, href }, index) => (
-                <a
-                  key={href}
-                  className={index === 0 ? "button button-light" : "button button-outline"}
-                  href={href}
-                >
-                  {label}
-                </a>
-              ))}
-            </div>
-          )}
+          <div className="actions">
+            {study.links.map(({ label, href }, index) => (
+              <a
+                key={href}
+                className={index === 0 ? "button button-light" : "button button-outline"}
+                href={href}
+              >
+                {label}
+              </a>
+            ))}
+          </div>
           <dl className="quick-facts">
             {study.facts.map(({ label, value }) => (
               <div key={label}>
@@ -97,34 +95,23 @@ export default function CaseStudy({ study }) {
         )}
       </Section>
 
-      {study.built && (
-        <Section id="built" title="What I built">
-          <ul className="bullets">
-            {study.built.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
-        </Section>
-      )}
-
-      {study.decisions && (
-        <Section id="decisions" title="Decisions and their cost">
-          {study.flow && <Flow flow={study.flow} />}
-          <div className="decisions">
-            {study.decisions.map(({ title, why, cost }) => (
-              <article key={title}>
-                <h3>{title}</h3>
-                <p>{why}</p>
-                <p className="cost">
-                  <strong>Cost:</strong> {cost}
-                </p>
-              </article>
-            ))}
-          </div>
-        </Section>
-      )}
-
       {study.results && <ResultsTable results={study.results} />}
+
+      <Section id="decisions" title="Decisions and their cost">
+        {study.flow && <Flow flow={study.flow} />}
+        {study.decisionsNote && <p className="note">{study.decisionsNote}</p>}
+        <div className="decisions">
+          {study.decisions.map(({ title, why, cost }) => (
+            <article key={title}>
+              <h3>{title}</h3>
+              <p>{why}</p>
+              <p className="cost">
+                <strong>Cost:</strong> {cost}
+              </p>
+            </article>
+          ))}
+        </div>
+      </Section>
 
       <Section id="quality" title="Quality">
         <ul className="bullets">
