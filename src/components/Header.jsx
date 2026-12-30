@@ -1,5 +1,6 @@
 import { useRef, useState } from "react";
 import { navItems, profile } from "../data/profile.js";
+import ProjectsMenu from "./ProjectsMenu.jsx";
 
 export default function Header() {
   const [open, setOpen] = useState(false);
@@ -29,11 +30,15 @@ export default function Header() {
           {open ? "Close" : "Menu"}
         </button>
         <nav id="site-nav" aria-label="Main" className={open ? "is-open" : undefined}>
-          {navItems.map(({ label, href }) => (
-            <a key={href} href={href} onClick={() => setOpen(false)}>
-              {label}
-            </a>
-          ))}
+          {navItems.map(({ label, href }) =>
+            href === "/#projects" ? (
+              <ProjectsMenu key={href} onNavigate={() => setOpen(false)} />
+            ) : (
+              <a key={href} href={href} onClick={() => setOpen(false)}>
+                {label}
+              </a>
+            ),
+          )}
           <a className="nav-cv" href={profile.cvUrl}>
             CV (PDF)
           </a>

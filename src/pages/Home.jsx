@@ -77,7 +77,15 @@ function Results() {
 function Project({ project }) {
   const { title, role, summary, points, stack, caseStudy, code, note, image } = project;
   return (
-    <article className={image ? "project project-featured" : "project"}>
+    <article
+      className={[
+        "project",
+        image && "project-featured",
+        caseStudy && "project-linked",
+      ]
+        .filter(Boolean)
+        .join(" ")}
+    >
       {image && <Figure image={image} sizes="(max-width: 1100px) 92vw, 840px" />}
       <div className="project-text">
         <h3>{caseStudy ? <a href={caseStudy}>{title}</a> : title}</h3>
@@ -93,7 +101,11 @@ function Project({ project }) {
         {(caseStudy || code) && (
           <p className="project-links">
             {caseStudy && (
-              <a href={caseStudy} aria-label={`Read the case study: ${title}`}>
+              <a
+                className="button"
+                href={caseStudy}
+                aria-label={`Read the case study: ${title}`}
+              >
                 Read the case study
               </a>
             )}
@@ -177,7 +189,7 @@ export default function Home() {
       <Section
         id="projects"
         title="Projects"
-        intro="Case studies cover the problem, the decisions and what each decision cost."
+        intro="Open a project to see the problem, the decisions and what each decision cost."
       >
         <div className="projects">
           {projects.map((project) => (

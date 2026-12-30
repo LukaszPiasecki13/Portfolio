@@ -154,6 +154,64 @@ img {
   border-radius: 6px;
 }
 
+.projects-menu {
+  position: relative;
+}
+
+.projects-menu summary {
+  padding-block: 10px;
+  color: var(--deep-text);
+  cursor: pointer;
+  list-style: none;
+}
+
+.projects-menu summary::-webkit-details-marker {
+  display: none;
+}
+
+.projects-menu summary::after {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin: 0 2px 3px 9px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  content: "";
+  transform: rotate(45deg);
+}
+
+.projects-menu[open] summary::after {
+  margin-bottom: -1px;
+  transform: rotate(225deg);
+}
+
+.projects-menu summary:hover {
+  text-decoration: underline;
+}
+
+.projects-menu ul {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: -20px;
+  min-width: 260px;
+  padding: 8px 0;
+  border: 1px solid var(--deep-muted);
+  border-radius: 6px;
+  background: var(--deep);
+  list-style: none;
+}
+
+.projects-menu li a {
+  display: block;
+  padding: 10px 20px;
+}
+
+.projects-menu li:last-child {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--deep-line);
+}
+
 .menu-button {
   display: none;
   min-height: 44px;
@@ -425,13 +483,38 @@ img {
 .projects {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 56px 48px;
+  gap: 28px;
 }
 
 .project-featured {
   display: grid;
   grid-column: 1 / -1;
   gap: 28px;
+}
+
+.project {
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+/* The title link covers the card, so a click anywhere opens the case study. */
+.project-linked {
+  position: relative;
+}
+
+.project-linked h3 a::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+}
+
+.project-linked:hover {
+  border-color: var(--accent);
+}
+
+.project-linked .project-links a {
+  position: relative;
 }
 
 .project h3 {
@@ -900,6 +983,32 @@ tbody th {
   .site-header nav a {
     padding-block: 12px;
     border-top: 1px solid var(--deep-line);
+  }
+
+  .projects-menu summary {
+    padding-block: 12px;
+    border-top: 1px solid var(--deep-line);
+  }
+
+  .projects-menu ul {
+    position: static;
+    padding: 0 0 8px 16px;
+    border: 0;
+  }
+
+  .site-header .projects-menu li a {
+    padding: 10px 0;
+    border-top: 0;
+  }
+
+  .projects-menu li:last-child {
+    margin: 0;
+    padding: 0;
+    border-top: 0;
+  }
+
+  .project {
+    padding: 20px;
   }
 
   .site-header .nav-cv {

@@ -83,6 +83,78 @@ export const caseStudies = [
     },
   },
   {
+    slug: "water-monitoring",
+    title: "Water Monitoring System",
+    summary:
+      "A commercial platform that watches water infrastructure from the sensor to the screen, and tells people when something needs attention.",
+    metaDescription:
+      "Case study: a commercial telemetry platform with C++ gateway firmware, a FastAPI backend and a React dashboard, built for unreliable connections.",
+    facts: [
+      { label: "Role", value: "Product and technical lead" },
+      {
+        label: "My part",
+        value: "Client requirements, architecture, backend, frontend and gateway firmware",
+      },
+      {
+        label: "Stack",
+        value: "Python, FastAPI, SQLAlchemy, PostgreSQL, React, TypeScript, ECharts, C++",
+      },
+    ],
+    links: [{ label: "Ask me about it", href: "/#contact" }],
+    problem: [
+      "Pumps, tanks and pipes work in places nobody visits every day. A fault found late is expensive, and the mobile connection there is often the weakest part of the system.",
+      "The platform reads industrial sensors through a gateway on site, sends the data to the cloud, checks it against alarm rules and shows it in a dashboard. The hard part is staying correct when messages arrive twice, late or in bulk.",
+      "This is a commercial product. The client, the hardware, the prices and the security design are left out here on purpose.",
+    ],
+    flow: {
+      title: "From the sensor to the screen",
+      steps: [
+        { name: "Gateway", detail: "C++ firmware reads sensors and sums up short time windows." },
+        { name: "Ingestion", detail: "Validates each packet and skips what is already stored." },
+        { name: "Storage", detail: "PostgreSQL, partitioned by time." },
+        { name: "Rules", detail: "Decide when an alarm starts and when it ends." },
+        { name: "Dashboard", detail: "Live state, charts, alarm history and settings." },
+      ],
+    },
+    decisions: [
+      {
+        title: "Sending the same data twice is harmless",
+        why: "A gateway that loses its connection sends its readings again. The measuring point and the start of the time window are the primary key, so one bulk insert stores what is new and skips the rest without looking anything up first.",
+        cost: "Duplicate packets and duplicate readings need two different techniques in one request.",
+      },
+      {
+        title: "Alarms follow the time of the measurement",
+        why: "Readings are judged in the order they were taken, not the order they arrived. The result is the same whether the data came live or after an outage.",
+        cost: "An alarm can appear after the event is already over, so the interface has to show that it was detected late.",
+      },
+      {
+        title: "The alarm engine is a pure function",
+        why: "It takes a rule, the readings, the current alarm and the time, and returns a decision. It never touches the database or the clock, so whole scenarios can be tested as simple tables. An architecture test keeps it that way.",
+        cost: "Loading data and saving results needs a separate layer around it.",
+      },
+      {
+        title: "Charts keep the spikes",
+        why: "A month of readings is far too much for one chart. The database groups them into time buckets and returns the average, minimum and maximum of each, so a short pressure drop stays visible when you zoom out.",
+        cost: "Bucket sizes come from a fixed list, and the chart has to recognise gaps in the data by itself.",
+      },
+      {
+        title: "Firmware and backend share one contract",
+        why: "Measurement types and error codes live in one file. The backend loads it, and the C++ header is generated from it, so a sensor with an unknown type does not compile. CI also compares the message format on both sides.",
+        cost: "An extra generation step, and a change to the contract touches two languages at once.",
+      },
+    ],
+    quality: [
+      "More than 1,100 backend and 900 frontend test cases.",
+      "Firmware logic is tested on a computer in CI, and the hardware parts on a real board.",
+      "CI runs type checks, linting, migration checks, secret scanning and dependency audits.",
+      "More than 40 architecture decision records.",
+    ],
+    closing: {
+      title: "How it is built",
+      text: "I work with AI agents on this project too. I own the requirements and the architecture, and the same tests and CI rules apply to every change.",
+    },
+  },
+  {
     slug: "ai-toolkit",
     title: "AI engineering toolkit",
     summary:

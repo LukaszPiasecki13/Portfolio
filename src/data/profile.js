@@ -7,7 +7,7 @@ export const profile = {
   name: "Łukasz Piasecki",
   jobTitle: "Software Engineer",
   headline: "Software engineer for full-stack, backend and AI products",
-  lead: "I build whole products: Python services, React and Angular interfaces, and AI agents that speed up the work around them. At Deloitte I designed the backend and testing architecture of the Green Data Point application and served as Technical Owner of its CO₂ module. Before that I went from intern to engineer in ABB R&D.",
+  lead: "I build whole products: Python services, React and Angular interfaces, and AI agents that speed up the work around them. At Deloitte I designed the backend and testing architecture of the Green Data Point application and served as Technical Owner of its CO₂ module. At ABB R&D my Python automation made selected engineering processes about 7 times faster, and my real-time sensor monitoring application was showcased at the ABB International Technology Forum.",
   email: "lukasz.piasecki.dev@gmail.com",
   github: "https://github.com/LukaszPiasecki13",
   linkedin: "https://www.linkedin.com/in/lukasz-piasecki-894768208/",
@@ -30,9 +30,9 @@ export const results = [
       "Building backend and full-stack systems at ABB R&D and Deloitte, including two years as an R&D intern.",
   },
   {
-    value: "2 products",
+    value: "About 7x faster",
     label:
-      "Taken to production as architect and lead: the commercial Water Monitoring System and the pro bono A Paulo app.",
+      "Selected engineering processes at ABB R&D after I automated them in Python, with fewer manual errors.",
   },
   {
     value: "863 to 5 queries",
@@ -92,6 +92,20 @@ export const projects = [
     },
   },
   {
+    title: "Water Monitoring System",
+    role: "Product and technical lead",
+    summary:
+      "A commercial platform that watches water infrastructure from the sensor to the screen. I lead it from client requirements to architecture, code and deployment.",
+    points: [
+      "One product across three layers: gateway firmware in C++, a FastAPI backend and a React dashboard.",
+      "Telemetry that survives lost connections: retries never create duplicates, and late data still raises the right alarm.",
+      "Multi-tenancy, role-based access and an audit trail that code cannot bypass by accident.",
+    ],
+    stack: ["Python", "FastAPI", "PostgreSQL", "React", "TypeScript", "C++"],
+    caseStudy: "/projects/water-monitoring",
+    note: "Commercial project, so the code is private.",
+  },
+  {
     title: "AI engineering toolkit",
     role: "Author",
     summary:
@@ -104,19 +118,6 @@ export const projects = [
     stack: ["Python", "Claude Code", "AI agents", "GitHub Actions"],
     caseStudy: "/projects/ai-toolkit",
     code: "https://github.com/LukaszPiasecki13/ai-tools",
-  },
-  {
-    title: "Water Monitoring System",
-    role: "Product and technical lead",
-    summary:
-      "A commercial platform for monitoring water infrastructure. I led it from client requirements and backlog to architecture and deployment.",
-    points: [
-      "Telemetry and alarm processing with idempotency, deduplication, time-based partitioning, aggregation and late-arriving data.",
-      "Multi-tenancy, role-based access, audit trails and secure session management.",
-      "Decisions recorded as ADRs and protected by architecture tests, integration tests and CI.",
-    ],
-    stack: ["Python", "FastAPI", "PostgreSQL", "React", "TypeScript"],
-    note: "Commercial project, so the code is private.",
   },
   {
     title: "A Paulo app",
