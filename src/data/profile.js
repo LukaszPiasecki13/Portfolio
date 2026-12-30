@@ -86,9 +86,9 @@ export const projects = [
     image: {
       name: "fund-tracker-compare",
       width: 1440,
-      height: 536,
-      alt: "Fund Tracker chart comparing the relative return of three demo portfolios over one year",
-      caption: "Relative return of three demo portfolios. The interface is in Polish.",
+      height: 630,
+      alt: "Fund Tracker chart comparing the return of three demo portfolios with S&P 500, Nasdaq-100 and WIG20 over two years",
+      caption: "Three demo portfolios against S&P 500, Nasdaq-100 and WIG20. Synthetic data; the interface is in Polish.",
     },
   },
   {

@@ -21,9 +21,9 @@ export const caseStudies = [
     image: {
       name: "fund-tracker-charts",
       width: 1440,
-      height: 950,
-      alt: "Fund Tracker charts of portfolio value, profit and loss, and net deposits over two years",
-      caption: "Portfolio charts on a demo dataset. The interface is in Polish.",
+      height: 894,
+      alt: "Fund Tracker screen with a chart of account value against net deposits over two years",
+      caption: "Account value against net deposits on synthetic demo data. The interface is in Polish.",
     },
     problem: [
       "A broker statement shows a balance, not performance. Deposits, several currencies and several brokers make it hard to say whether a portfolio beats an index.",
