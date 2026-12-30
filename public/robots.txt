@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://lukasz-portfolio.vercel.app/sitemap.xml
