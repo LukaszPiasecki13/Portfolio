@@ -7,6 +7,7 @@ import {
   courses,
   education,
   experience,
+  focusAreas,
   profile,
   projects,
   quickFacts,
@@ -153,6 +154,19 @@ export default function Home() {
     <>
       <Hero />
       <Results />
+
+      <Section id="focus" title="What I do">
+        <ul className="focus">
+          {focusAreas.map(({ title, text, proof, href, linkLabel }) => (
+            <li key={title}>
+              <h3>{title}</h3>
+              <p>{text}</p>
+              <p className="focus-proof">{proof}</p>
+              <a href={href}>{linkLabel}</a>
+            </li>
+          ))}
+        </ul>
+      </Section>
 
       <Section id="experience" title="Experience">
         {experience.map((job) => (

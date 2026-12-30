@@ -6,8 +6,8 @@ export const siteUrl = "https://lukasz-portfolio.vercel.app";
 export const profile = {
   name: "Łukasz Piasecki",
   jobTitle: "Software Engineer",
-  headline: "Python backend engineer, from architecture to production",
-  lead: "I work at Deloitte, where I designed the backend and testing architecture of the Green Data Point application and served as Technical Owner of its CO₂ module. Before that I went from intern to engineer in ABB R&D. I also build workflows and guardrails for AI coding agents and use them in my own projects.",
+  headline: "Software engineer for full-stack, backend and AI products",
+  lead: "I build whole products: Python services, React and Angular interfaces, and AI agents that speed up the work around them. At Deloitte I designed the backend and testing architecture of the Green Data Point application and served as Technical Owner of its CO₂ module. Before that I went from intern to engineer in ABB R&D.",
   email: "lukasz.piasecki.dev@gmail.com",
   github: "https://github.com/LukaszPiasecki13",
   linkedin: "https://www.linkedin.com/in/lukasz-piasecki-894768208/",
@@ -18,7 +18,7 @@ export const profile = {
 export const quickFacts = [
   { label: "Now", value: "Deloitte, Software Engineer" },
   { label: "Before", value: "ABB R&D, IT Systems Engineer" },
-  { label: "Core stack", value: "Python, FastAPI, Django REST, PostgreSQL, React, Angular" },
+  { label: "Core stack", value: "Python, TypeScript, React, Angular, FastAPI, PostgreSQL, AI agents" },
   { label: "Based in", value: "Poland and the Netherlands" },
   { label: "Status", value: "Open to new opportunities" },
 ];
@@ -43,14 +43,40 @@ export const results = [
   },
 ];
 
+// The three kinds of role the site is written for, each with proof elsewhere on the site.
+export const focusAreas = [
+  {
+    title: "Full-stack engineering",
+    text: "I take a feature from the database to the screen. At Deloitte I work in FastAPI and Angular. In my own products I use FastAPI with React and TypeScript.",
+    proof: "Fund Tracker: a React 19 interface with charts, imports and about 290 frontend tests.",
+    href: "/projects/fund-tracker",
+    linkLabel: "See Fund Tracker",
+  },
+  {
+    title: "Backend engineering",
+    text: "I design APIs, data models and module boundaries that survive change, in FastAPI, Django REST and PostgreSQL.",
+    proof: "A Paulo app: one list went from 863 database queries to 5.",
+    href: "/projects/a-paulo-app",
+    linkLabel: "See the A Paulo app",
+  },
+  {
+    title: "AI engineering",
+    text: "At Deloitte I designed GenAI solutions and agents for analysis, testing and code review, using orchestration, MCP and RAG.",
+    proof: "AI engineering toolkit: 24 skills, 4 agents, safety hooks and human approval gates.",
+    href: "/projects/ai-toolkit",
+    linkLabel: "See the AI toolkit",
+  },
+];
+
 export const projects = [
   {
     title: "Fund Tracker",
-    role: "Architect and developer",
+    role: "Architect and full-stack developer",
     summary:
       "An investment tracker that derives positions, cash and returns from a ledger of operations. I have used it for my own portfolio for over a year.",
     points: [
       "Layered modular monolith with Ports and Adapters, Repository and Unit of Work.",
+      "React 19 and TypeScript interface with interactive charts, broker file imports and about 290 tests.",
       "Module boundaries are enforced by tests that read the code, so a forbidden import fails CI.",
       "Returns are measured as TWR and XIRR and compared with S&P 500, Nasdaq-100 and WIG20.",
     ],
@@ -73,7 +99,7 @@ export const projects = [
     points: [
       "An SDLC pipeline that stops for human approval after the context and after the plan.",
       "Hooks block common destructive commands and reads of credential files before they run.",
-      "Mechanical work runs as tested Python scripts, so the model reads a short report instead of raw logs.",
+      "Scripts do the mechanical work and measure the token cost of each component, so context stays small.",
     ],
     stack: ["Python", "Claude Code", "AI agents", "GitHub Actions"],
     caseStudy: "/projects/ai-toolkit",
@@ -99,7 +125,7 @@ export const projects = [
       "A pro bono platform for a volunteer organisation that supports elderly people. I worked directly with the client and led it to production.",
     points: [
       "I owned requirements, priorities and the backlog, and designed the architecture.",
-      "I removed N+1 queries: one list went from 863 database queries to 5.",
+      "I wrote about half of the React and TypeScript frontend, and cut one list from 863 database queries to 5.",
       "Built in a small team, with audited data changes and access rights managed through groups.",
     ],
     stack: ["Python", "FastAPI", "PostgreSQL", "React", "TypeScript"],
@@ -127,10 +153,10 @@ export const experience = [
     period: "2025 to present",
     roles: ["Software Engineer, technical ownership"],
     points: [
+      "Built full-stack features in Python, FastAPI, Angular, JavaScript and SQL, from the database and REST APIs to the interface, automated tests, CI/CD and deployment.",
+      "Designed GenAI solutions and AI agents that automate requirements analysis, implementation, test generation and code review, using agent orchestration, MCP, RAG and SDLC tool integrations.",
       "Designed the backend and testing architecture of the Green Data Point application: component boundaries, responsibilities and design patterns.",
       "Served as Technical Owner of the CO₂ module, leading architectural decisions, development planning and code reviews, and streamlining the team's Scrum ceremonies.",
-      "Built features in Python, FastAPI, Angular and SQL, from business logic and REST APIs to automated tests, CI/CD and deployment.",
-      "Designed GenAI solutions and AI agents that automate requirements analysis, implementation, test generation and code review, using agent orchestration, MCP, RAG and SDLC tool integrations.",
       "Temporarily took over project management: priorities, team coordination and representing the technical team in client discussions.",
     ],
   },
@@ -156,23 +182,23 @@ export const skills = [
       "FastAPI at Deloitte, in Fund Tracker and the A Paulo app. Django REST at ABB R&D.",
   },
   {
+    area: "Frontend",
+    items: "TypeScript, JavaScript, React, Angular, TanStack Query, MUI, Tailwind CSS, Vite",
+    usedIn: "Angular at Deloitte. React and TypeScript in Fund Tracker and the A Paulo app.",
+  },
+  {
+    area: "AI engineering",
+    items: "Agent orchestration, MCP, RAG, prompt engineering, Claude Code, guardrails, AI-assisted SDLC",
+    usedIn: "Agents, MCP and RAG at Deloitte. Agent workflows and hooks in my AI toolkit.",
+  },
+  {
     area: "Data",
     items: "PostgreSQL, SQL, Redis, Pandas, NumPy",
     usedIn: "PostgreSQL at ABB R&D and in my own products. Redis and Pandas at ABB R&D.",
   },
   {
-    area: "Frontend",
-    items: "TypeScript, JavaScript, React, Angular",
-    usedIn: "Angular at Deloitte. React and TypeScript in Fund Tracker and the A Paulo app.",
-  },
-  {
-    area: "AI engineering",
-    items: "Agent orchestration, MCP, RAG, prompt engineering, AI-assisted SDLC",
-    usedIn: "Agents, MCP and RAG at Deloitte. Agent workflows and hooks in my AI toolkit.",
-  },
-  {
     area: "Quality",
-    items: "Pytest, Playwright, strict typing, architecture tests, code review",
+    items: "Pytest, Vitest, Playwright, strict typing, architecture tests, code review",
     usedIn: "Testing and code review at Deloitte. Everything listed here in Fund Tracker.",
   },
   {

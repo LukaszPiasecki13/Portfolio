@@ -475,6 +475,39 @@ img {
   font-weight: 600;
 }
 
+/* What I do */
+
+.focus {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+  padding: 0;
+  list-style: none;
+}
+
+.section-body .focus li + li {
+  margin-top: 0;
+}
+
+.focus h3 {
+  font-size: 1.25rem;
+}
+
+.focus p,
+.focus a {
+  margin-top: 8px;
+}
+
+.focus a {
+  display: inline-block;
+  padding-block: 4px;
+  font-weight: 600;
+}
+
+.focus-proof {
+  color: var(--muted);
+}
+
 /* Experience */
 
 .job {
@@ -826,6 +859,10 @@ tbody th {
 /* Narrow screens */
 
 @media (max-width: 1100px) {
+  .focus {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .section-grid {
     grid-template-columns: minmax(0, 1fr);
     row-gap: 28px;

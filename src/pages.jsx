@@ -26,9 +26,9 @@ const person = {
 export const pages = [
   {
     path: "/",
-    title: `${profile.name}, Python Backend Engineer`,
+    title: `${profile.name}, Software Engineer: Full-Stack, Backend, AI`,
     description:
-      "Software engineer with 5+ years of experience in Python backends, system architecture and AI agents. Now at Deloitte, before that in ABB R&D. Case studies and CV.",
+      "Software engineer for full-stack, backend and AI roles. 5+ years with Python, React, Angular and AI agents at Deloitte and ABB R&D. Case studies and CV.",
     jsonLd: person,
     element: <Home />,
   },

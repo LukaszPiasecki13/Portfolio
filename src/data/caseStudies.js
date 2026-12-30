@@ -10,11 +10,11 @@ export const caseStudies = [
     metaDescription:
       "Case study: a FastAPI and React investment tracker built as a layered modular monolith, with architecture rules enforced by tests and 34 decision records.",
     facts: [
-      { label: "Role", value: "Architect and developer" },
+      { label: "Role", value: "Architect and full-stack developer" },
       { label: "Status", value: "In use for my own portfolio for over a year" },
       {
         label: "Stack",
-        value: "Python, FastAPI, SQLAlchemy, PostgreSQL, React, TypeScript",
+        value: "Python, FastAPI, SQLAlchemy, PostgreSQL, React 19, TypeScript, TanStack Query, MUI",
       },
     ],
     links: [{ label: "Code on GitHub", href: "https://github.com/LukaszPiasecki13/found-tracker" }],
@@ -54,6 +54,11 @@ export const caseStudies = [
         cost: "After a new import a return can show as pending for a few seconds, and the first chart of a new asset may still fetch missing history.",
       },
       {
+        title: "The interface asks again only while a result is pending",
+        why: "TanStack Query holds all server data. When a return is still being recalculated, the screen checks every 3 seconds, at most 10 times, and stops once the value is ready. Pages load on demand.",
+        cost: "The API has to say explicitly that a value is pending, and every screen has to show that state.",
+      },
+      {
         title: "Money is Decimal, charts are float",
         why: "Amounts, prices and quantities stay Decimal from the database to the API. Float is allowed only in statistics, such as chart vectors, benchmark figures and XIRR.",
         cost: "Two numeric paths with an explicit boundary between them.",
@@ -67,6 +72,7 @@ export const caseStudies = [
     quality: [
       "More than 1,300 backend test functions in CI, about 130 of them against PostgreSQL 16.",
       "CI gates with Ruff, mypy in strict mode and a check that database models match the migrations.",
+      "About 290 frontend tests in Vitest and Testing Library, with TypeScript in strict mode.",
       "A Playwright end-to-end suite for the main user journeys, run outside CI.",
       "Secret scanning, plus dependency audits that report without blocking a merge.",
       "34 architecture and business decision records in the repository.",
@@ -123,6 +129,7 @@ export const caseStudies = [
     ],
     quality: [
       "More than 300 test functions covering hooks, scripts and pipeline scenarios.",
+      "A script measures the token cost of each component, and CI fails when the published figures are out of date.",
       "CI validates the plugin manifest and checks that the generated files are current.",
       "Six decision records, including the options that were rejected.",
     ],
@@ -143,7 +150,7 @@ export const caseStudies = [
       {
         label: "My part",
         value:
-          "Requirements, architecture, the database layer, much of the frontend, query optimisation",
+          "Requirements, architecture, the database layer, about half of the frontend, query optimisation",
       },
       {
         label: "Stack",
